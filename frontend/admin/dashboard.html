@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Hotel Shauryawada</title>
+    <meta name="description" content="Admin dashboard for Hotel Shauryawada Management System">
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        @media(max-width: 1100px) {
+            .dashboard-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 640px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .section-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        @media(max-width: 900px) {
+            .section-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .revenue-big {
+            font-size: 2.4rem;
+            font-weight: 800;
+            color: var(--gold);
+            line-height: 1;
+        }
+
+        .table-zone-row {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .zone-pill {
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .zone-indoor {
+            background: rgba(93, 173, 226, 0.15);
+            border: 1px solid rgba(93, 173, 226, 0.4);
+            color: #5DADE2;
+        }
+
+        .zone-outdoor {
+            background: rgba(88, 214, 141, 0.15);
+            border: 1px solid rgba(88, 214, 141, 0.4);
+            color: #58D68D;
+        }
+
+        .zone-vip {
+            background: rgba(241, 196, 15, 0.15);
+            border: 1px solid rgba(241, 196, 15, 0.4);
+            color: var(--gold);
+        }
+
+        .progress-bar-wrap {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 6px;
+            height: 8px;
+            overflow: hidden;
+            margin-top: 6px;
+        }
+
+        .progress-bar {
+            height: 100%;
+            border-radius: 6px;
+            transition: width 0.8s ease;
+        }
+
+        .occupancy-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 4px;
+        }
+
+        .quick-nav-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+        }
+
+        @media(max-width:900px) {
+            .quick-nav-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .quick-link {
+            background: linear-gradient(145deg, var(--charcoal-mid), var(--charcoal-soft));
+            border: 1px solid rgba(241, 196, 15, 0.2);
+            border-radius: var(--radius);
+            padding: 1.2rem;
+            text-align: center;
+            text-decoration: none;
+            color: var(--cream);
+            transition: all 0.3s ease;
+            display: block;
+        }
+
+        .quick-link:hover {
+            border-color: var(--gold);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+            color: var(--cream);
+        }
+
+        .quick-link i {
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .quick-link span {
+            font-size: 0.82rem;
+            font-weight: 600;
+        }
+
+        .activity-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(241, 196, 15, 0.08);
+        }
+
+        .activity-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            flex-shrink: 0;
+        }
+
+        .activity-text {
+            flex: 1;
+            font-size: 0.85rem;
+        }
+
+        .activity-text strong {
+            color: var(--cream);
+        }
+
+        .activity-time {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            color: rgba(255, 245, 230, 0.5);
+        }
+
+        .staff-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(241, 196, 15, 0.08);
+        }
+
+        .staff-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--maroon), var(--saffron));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .staff-info {
+            flex: 1;
+        }
+
+        .staff-info strong {
+            font-size: 0.88rem;
+            color: var(--cream);
+        }
+
+        .staff-info span {
+            font-size: 0.75rem;
+            color: rgba(255, 245, 230, 0.6);
+            display: block;
+        }
+
+        .role-badge {
+            padding: 2px 10px;
+            border-radius: 12px;
+            font-size: 0.72rem;
+            font-weight: 600;
+        }
+
+        .role-Admin {
+            background: rgba(192, 57, 43, 0.25);
+            color: #E74C3C;
+        }
+
+        .role-Manager {
+            background: rgba(230, 126, 34, 0.25);
+            color: #F39C12;
+        }
+
+        .role-Waiter {
+            background: rgba(39, 174, 96, 0.25);
+            color: #2ECC71;
+        }
+
+        .role-Parking {
+            background: rgba(93, 173, 226, 0.25);
+            color: #5DADE2;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="navbar-brand">
+            <div class="navbar-logo">🏨</div>
+            <div>
+                <h1>Hotel Shauryawada</h1>
+                <span>MANAGEMENT SYSTEM</span>
+            </div>
+        </div>
+        <ul class="navbar-nav">
+            <li><a href="dashboard.html" class="active"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+            <li><a href="../seating.html"><i class="fas fa-chair"></i> Seating</a></li>
+            <li><a href="../booking.html"><i class="fas fa-calendar-check"></i> Bookings</a></li>
+            <li><a href="../menu.html"><i class="fas fa-utensils"></i> Menu</a></li>
+            <li><a href="../orders.html"><i class="fas fa-receipt"></i> Orders</a></li>
+            <li><a href="../parking.html"><i class="fas fa-car"></i> Parking</a></li>
+            <li><a href="../billing.html"><i class="fas fa-file-invoice-dollar"></i> Billing</a></li>
+            <li><a href="../location.html"><i class="fas fa-map-marker-alt"></i> Location</a></li>
+        </ul>
+        <div class="navbar-user">
+            <div class="user-badge"><i class="fas fa-user-circle"></i> Loading...</div>
+            <button class="btn-logout" id="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+        </div>
+    </nav>
+
+    <div class="page-wrapper">
+        <!-- Page Header -->
+        <div class="page-header">
+            <div class="page-title">
+                <div class="page-title-icon">📊</div>
+                <div>
+                    <h2>Admin Dashboard</h2>
+                    <p id="current-date">Loading...</p>
+                </div>
+            </div>
+            <div class="d-flex gap-1">
+                <button class="btn btn-outline btn-sm" onclick="loadDashboard()"><i class="fas fa-sync-alt"></i>
+                    Refresh</button>
+                <button class="btn btn-gold btn-sm" onclick="window.location.href='../billing.html'"><i
+                        class="fas fa-file-invoice-dollar"></i> New Bill</button>
+            </div>
+        </div>
+
+        <div class="section-content">
+            <!-- Stat Cards -->
+            <div class="dashboard-grid" id="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon maroon"><i class="fas fa-rupee-sign"></i></div>
+                    <div class="stat-info">
+                        <div class="stat-value" id="stat-revenue">₹ 0</div>
+                        <div class="stat-label">Today's Revenue</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon saffron"><i class="fas fa-calendar-check"></i></div>
+                    <div class="stat-info">
+                        <div class="stat-value" id="stat-bookings">0</div>
+                        <div class="stat-label">Active Bookings Today</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon gold"><i class="fas fa-concierge-bell"></i></div>
+                    <div class="stat-info">
+                        <div class="stat-value" id="stat-orders">0</div>
+                        <div class="stat-label">Active Orders</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon green"><i class="fas fa-car"></i></div>
+                    <div class="stat-info">
+                        <div class="stat-value" id="stat-parking">0</div>
+                        <div class="stat-label">Parking Occupied</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Navigation -->
+            <div class="card mb-3">
+                <h3 style="margin-bottom:1rem"><i class="fas fa-th-large" style="color:var(--saffron)"></i> Quick Access
+                </h3>
+                <div class="quick-nav-grid">
+                    <a href="../seating.html" class="quick-link">
+                        <i class="fas fa-chair" style="color:#5DADE2"></i>
+                        <span>Seating Plan</span>
+                    </a>
+                    <a href="../booking.html" class="quick-link">
+                        <i class="fas fa-calendar-alt" style="color:var(--saffron)"></i>
+                        <span>Reservations</span>
+                    </a>
+                    <a href="../orders.html" class="quick-link">
+                        <i class="fas fa-receipt" style="color:var(--gold)"></i>
+                        <span>Order Management</span>
+                    </a>
+                    <a href="../menu.html" class="quick-link">
+                        <i class="fas fa-utensils" style="color:#27AE60"></i>
+                        <span>Menu Manager</span>
+                    </a>
+                    <a href="../parking.html" class="quick-link">
+                        <i class="fas fa-parking" style="color:#9B59B6"></i>
+                        <span>Parking</span>
+                    </a>
+                    <a href="../billing.html" class="quick-link">
+                        <i class="fas fa-file-invoice-dollar" style="color:var(--maroon-light)"></i>
+                        <span>Billing & Invoice</span>
+                    </a>
+                    <a href="../location.html" class="quick-link">
+                        <i class="fas fa-map-marker-alt" style="color:#E74C3C"></i>
+                        <span>Hotel Location</span>
+                    </a>
+                    <a href="#staff-section" class="quick-link">
+                        <i class="fas fa-users" style="color:#F39C12"></i>
+                        <span>Staff Directory</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="section-row">
+                <!-- Table Occupancy -->
+                <div class="card">
+                    <h3 style="margin-bottom:1rem"><i class="fas fa-table" style="color:var(--saffron)"></i> Table
+                        Occupancy</h3>
+                    <div class="table-zone-row">
+                        <span class="zone-pill zone-indoor"><i class="fas fa-home"></i> Indoor</span>
+                        <span class="zone-pill zone-outdoor"><i class="fas fa-tree"></i> Outdoor</span>
+                        <span class="zone-pill zone-vip"><i class="fas fa-crown"></i> VIP</span>
+                    </div>
+                    <div id="table-occupancy">
+                        <div class="spinner"></div>
+                    </div>
+                    <div class="mt-2">
+                        <a href="../seating.html" class="btn btn-primary btn-sm"
+                            style="width:100%; justify-content:center">
+                            <i class="fas fa-chair"></i> Manage Seating
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Sales by Category -->
+                <div class="card">
+                    <h3 style="margin-bottom:1rem"><i class="fas fa-chart-pie" style="color:var(--gold)"></i> Sales by
+                        Category Today</h3>
+                    <div id="sales-categories">
+                        <p class="text-muted text-center" style="padding:2rem">No sales data yet for today.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-row">
+                <!-- Recent Bills -->
+                <div class="card">
+                    <h3 style="margin-bottom:1rem"><i class="fas fa-receipt" style="color:#27AE60"></i> Recent Bills
+                    </h3>
+                    <div id="recent-bills">
+                        <div class="spinner"></div>
+                    </div>
+                </div>
+
+                <!-- Staff Directory -->
+                <div class="card" id="staff-section">
+                    <h3 style="margin-bottom:1rem"><i class="fas fa-users" style="color:var(--maroon-light)"></i> Staff
+                        Directory</h3>
+                    <div id="staff-list">
+                        <div class="spinner"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/main.js"></script>
+    <script>
+        Auth.requireAuth();
+
+        document.getElementById('current-date').textContent = new Date().toLocaleDateString('en-IN', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+
+        async function loadDashboard() {
+            try {
+                const data = await api.get('/dashboard/stats');
+
+                // Stats
+                document.getElementById('stat-revenue').textContent = `₹${parseFloat(data.today_revenue).toLocaleString('en-IN', { minimumFractionDigits: 2 })}`;
+                document.getElementById('stat-bookings').textContent = data.active_bookings;
+                document.getElementById('stat-orders').textContent = data.active_orders;
+                document.getElementById('stat-parking').textContent = data.parking.occupied;
+
+                // Table Occupancy
+                const t = data.tables;
+                const occupancyEl = document.getElementById('table-occupancy');
+                const occupancyPct = Math.round((t.occupied / t.total) * 100) || 0;
+                occupancyEl.innerHTML = `
+          <div class="occupancy-row"><span style="font-size:0.82rem; color:var(--cream-dark)">Occupied</span><strong>${t.occupied}/${t.total}</strong></div>
+          <div class="progress-bar-wrap"><div class="progress-bar" style="width:${occupancyPct}%; background: linear-gradient(90deg, var(--maroon), var(--saffron))"></div></div>
+          <div style="margin-top:1rem; display:grid; grid-template-columns:repeat(3,1fr); gap:0.5rem">
+            <div style="text-align:center; padding:0.8rem; background:rgba(39,174,96,0.1); border-radius:8px; border:1px solid rgba(39,174,96,0.3)">
+              <div style="font-size:1.2rem; font-weight:700; color:#2ECC71">${t.available}</div>
+              <div style="font-size:0.72rem; color:rgba(255,245,230,0.6)">Available</div>
+            </div>
+            <div style="text-align:center; padding:0.8rem; background:rgba(192,57,43,0.1); border-radius:8px; border:1px solid rgba(192,57,43,0.3)">
+              <div style="font-size:1.2rem; font-weight:700; color:#E74C3C">${t.occupied}</div>
+              <div style="font-size:0.72rem; color:rgba(255,245,230,0.6)">Occupied</div>
+            </div>
+            <div style="text-align:center; padding:0.8rem; background:rgba(230,126,34,0.1); border-radius:8px; border:1px solid rgba(230,126,34,0.3)">
+              <div style="font-size:1.2rem; font-weight:700; color:#F39C12">${t.reserved}</div>
+              <div style="font-size:0.72rem; color:rgba(255,245,230,0.6)">Reserved</div>
+            </div>
+          </div>`;
+
+                // Sales by category
+                const catColors = { 'Starters': '#E74C3C', 'Main Course': '#E67E22', 'Biryani': '#F1C40F', 'Tandoor': '#27AE60', 'Drinks': '#3498DB', 'Desserts': '#9B59B6' };
+                const catEl = document.getElementById('sales-categories');
+                if (data.sales_by_category.length === 0) {
+                    catEl.innerHTML = '<p class="text-muted text-center" style="padding:2rem">No sales data yet for today.</p>';
+                } else {
+                    const maxRev = Math.max(...data.sales_by_category.map(c => c.revenue));
+                    catEl.innerHTML = data.sales_by_category.map(c => `
+            <div style="margin-bottom:0.8rem">
+              <div style="display:flex; justify-content:space-between; margin-bottom:4px">
+                <span style="font-size:0.82rem">${c.category}</span>
+                <span style="font-size:0.82rem; color:var(--gold)">₹${parseFloat(c.revenue).toFixed(0)} (${c.quantity} items)</span>
+              </div>
+              <div class="progress-bar-wrap">
+                <div class="progress-bar" style="width:${(c.revenue / maxRev * 100)}%; background:${catColors[c.category] || '#ccc'}"></div>
+              </div>
+            </div>`).join('');
+                }
+
+                // Recent Bills
+                const billsEl = document.getElementById('recent-bills');
+                if (!data.recent_bills.length) {
+                    billsEl.innerHTML = '<p class="text-muted text-center" style="padding:1rem">No bills yet.</p>';
+                } else {
+                    billsEl.innerHTML = `<table class="data-table">
+            <thead><tr><th>Order</th><th>Table</th><th>Total</th><th>Mode</th><th>Time</th></tr></thead>
+            <tbody>${data.recent_bills.map(b => `
+              <tr>
+                <td>#${b.order_id}</td>
+                <td>${b.table_id}</td>
+                <td style="color:var(--gold); font-weight:600">₹${parseFloat(b.total).toFixed(2)}</td>
+                <td><span class="badge badge-confirmed">${b.payment_mode}</span></td>
+                <td style="font-size:0.78rem">${DateUtils.formatDateTime(b.paid_at)}</td>
+              </tr>`).join('')}
+            </tbody></table>`;
+                }
+
+                // Staff
+                const staffEl = document.getElementById('staff-list');
+                staffEl.innerHTML = data.staff.map(s => `
+          <div class="staff-row">
+            <div class="staff-avatar">${s.name[0]}</div>
+            <div class="staff-info">
+              <strong>${s.name}</strong>
+              <span>${s.email}</span>
+            </div>
+            <span class="role-badge role-${s.role.split(' ')[0]}">${s.role}</span>
+          </div>`).join('');
+
+            } catch (err) {
+                Toast.error('Failed to load dashboard: ' + err.message);
+            }
+        }
+
+        loadDashboard();
+        // Auto-refresh every 60 seconds
+        setInterval(loadDashboard, 60000);
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Billing | Hotel Shauryawada</title>
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        .billing-layout {
+            display: grid;
+            grid-template-columns: 1fr 380px;
+            gap: 1.5rem;
+        }
+
+        @media(max-width:960px) {
+            .billing-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .order-select-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 0.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .order-thumb {
+            background: var(--charcoal-soft);
+            border: 1px solid rgba(241, 196, 15, 0.15);
+            border-radius: var(--radius-sm);
+            padding: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: center;
+        }
+
+        .order-thumb:hover,
+        .order-thumb.selected {
+            border-color: var(--saffron);
+            background: rgba(230, 126, 34, 0.12);
+        }
+
+        .order-thumb .order-no {
+            font-size: 1rem;
+            font-weight: 800;
+            color: var(--gold);
+        }
+
+        .order-thumb .order-table {
+            font-size: 0.78rem;
+            color: var(--saffron);
+        }
+
+        .order-thumb .order-status {
+            margin-top: 4px;
+        }
+
+        .bill-panel {
+            font-size: 0.9rem;
+        }
+
+        .bill-line {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(241, 196, 15, 0.08);
+        }
+
+        .bill-total-line {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: var(--gold);
+            border-top: 2px solid rgba(241, 196, 15, 0.3);
+            margin-top: 6px;
+        }
+
+        .pay-mode {
+            display: flex;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+            margin: 1rem 0;
+        }
+
+        .pay-btn {
+            flex: 1;
+            padding: 10px;
+            border-radius: var(--radius-sm);
+            border: 2px solid rgba(241, 196, 15, 0.25);
+            background: transparent;
+            color: var(--cream);
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: center;
+        }
+
+        .pay-btn:hover,
+        .pay-btn.selected {
+            border-color: var(--gold);
+            background: rgba(241, 196, 15, 0.12);
+            color: var(--gold);
+        }
+
+        .invoice-preview {
+            background: white;
+            color: #1A0A00;
+            border-radius: var(--radius);
+            padding: 0;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            display: none;
+        }
+
+        .invoice-preview.show {
+            display: block;
+        }
+
+        .inv-header {
+            background: #C0392B;
+            color: #FFF5E6;
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .inv-header h2 {
+            font-family: Georgia, serif;
+            font-size: 1.4rem;
+            color: #FFF5E6;
+            margin-bottom: 4px;
+        }
+
+        .inv-header p {
+            font-size: 0.8rem;
+            opacity: 0.9;
+            margin: 2px 0;
+        }
+
+        .inv-body {
+            padding: 1.2rem;
+        }
+
+        .inv-items-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.82rem;
+            margin: 1rem 0;
+        }
+
+        .inv-items-table th {
+            background: #E67E22;
+            color: white;
+            padding: 6px 10px;
+            text-align: left;
+        }
+
+        .inv-items-table td {
+            padding: 6px 10px;
+            border-bottom: 1px solid #eee;
+            color: #333;
+        }
+
+        .inv-total-table {
+            width: 100%;
+            font-size: 0.85rem;
+        }
+
+        .inv-total-table tr td {
+            padding: 4px 10px;
+            color: #333;
+        }
+
+        .inv-total-table tr.grand-total td {
+            font-weight: 800;
+            font-size: 1rem;
+            background: #C0392B;
+            color: white;
+            padding: 8px 10px;
+        }
+
+        @media print {
+            body>*:not(#invoice-print-wrap) {
+                display: none !important;
+            }
+
+            #invoice-print-wrap {
+                display: block !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="navbar-brand">
+            <div class="navbar-logo">🏨</div>
+            <div>
+                <h1>Hotel Shauryawada</h1><span>MANAGEMENT SYSTEM</span>
+            </div>
+        </div>
+        <ul class="navbar-nav">
+            <li><a href="admin/dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+            <li><a href="seating.html"><i class="fas fa-chair"></i> Seating</a></li>
+            <li><a href="booking.html"><i class="fas fa-calendar-check"></i> Bookings</a></li>
+            <li><a href="menu.html"><i class="fas fa-utensils"></i> Menu</a></li>
+            <li><a href="orders.html"><i class="fas fa-receipt"></i> Orders</a></li>
+            <li><a href="parking.html"><i class="fas fa-car"></i> Parking</a></li>
+            <li><a href="billing.html" class="active"><i class="fas fa-file-invoice-dollar"></i> Billing</a></li>
+        </ul>
+        <div class="navbar-user">
+            <div class="user-badge"></div>
+            <button class="btn-logout" id="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+        </div>
+    </nav>
+
+    <div class="page-wrapper">
+        <div class="page-header">
+            <div class="page-title">
+                <div class="page-title-icon">🧾</div>
+                <div>
+                    <h2>Billing & Invoicing</h2>
+                    <p>Auto GST calculation · PDF Invoice · Multi-payment support</p>
+                </div>
+            </div>
+            <button class="btn btn-outline btn-sm" onclick="loadBillingOrders()"><i class="fas fa-sync-alt"></i>
+                Refresh</button>
+        </div>
+
+        <div class="section-content">
+            <div class="billing-layout">
+                <!-- Left: Orders to bill -->
+                <div>
+                    <div class="card mb-2">
+                        <h3 style="margin-bottom:1rem"><i class="fas fa-receipt" style="color:var(--saffron)"></i>
+                            Select Order to Bill</h3>
+                        <p style="font-size:0.82rem; color:rgba(255,245,230,0.6); margin-bottom:1rem">Click on a
+                            served/active order to generate invoice</p>
+                        <div class="order-select-grid" id="billing-orders">
+                            <div class="spinner"></div>
+                        </div>
+                    </div>
+
+                    <!-- Order Detail Preview  -->
+                    <div class="card" id="order-detail-card" style="display:none">
+                        <h3 style="margin-bottom:1rem"><i class="fas fa-list-alt" style="color:var(--gold)"></i> Order
+                            Details</h3>
+                        <div id="order-detail-content"></div>
+                    </div>
+                </div>
+
+                <!-- Right: Bill Panel -->
+                <div>
+                    <div class="card mb-2 bill-panel">
+                        <h3 style="margin-bottom:1rem"><i class="fas fa-calculator" style="color:var(--gold)"></i> Bill
+                            Summary</h3>
+                        <div id="bill-summary">
+                            <div style="text-align:center; padding:2rem; color:rgba(255,245,230,0.4)">
+                                <i class="fas fa-hand-pointer"
+                                    style="font-size:2rem; display:block; margin-bottom:0.5rem"></i>
+                                Select an order to generate bill
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Invoice Preview (HTML version) -->
+                    <div id="invoice-print-wrap">
+                        <div class="invoice-preview card" id="invoice-preview">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+        Auth.requireAuth();
+        let selectedOrderId = null;
+        let orderItems = [];
+        let selectedPayMode = 'Cash';
+
+        async function loadBillingOrders() {
+            try {
+                const orders = await api.get('/orders');
+                const billed = orders.filter(o => o.status !== 'Billed');
+                const el = document.getElementById('billing-orders');
+                if (!billed.length) {
+                    el.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding:1.5rem; color:rgba(255,245,230,0.4)"><i class="fas fa-check-circle" style="font-size:2rem; display:block; margin-bottom:0.5rem; color:#27AE60"></i>All orders are billed</div>';
+                    return;
+                }
+                el.innerHTML = billed.map(o => `
+          <div class="order-thumb" id="ot-${o.id}" onclick="selectOrder(${o.id})">
+            <div class="order-no">#${o.id}</div>
+            <div class="order-table"><i class="fas fa-chair"></i> ${o.table_id}</div>
+            <div class="order-status"><span class="badge badge-${o.status?.toLowerCase()}">${o.status}</span></div>
+            <div style="font-size:0.7rem; color:rgba(255,245,230,0.5); margin-top:4px">${DateUtils.formatDateTime(o.created_at)}</div>
+          </div>`).join('');
+
+                // Auto-select from URL
+                const params = new URLSearchParams(window.location.search);
+                if (params.get('order')) selectOrder(parseInt(params.get('order')));
+            } catch (err) { Toast.error('Failed to load orders: ' + err.message); }
+        }
+
+        async function selectOrder(orderId) {
+            selectedOrderId = orderId;
+            document.querySelectorAll('.order-thumb').forEach(el => el.classList.remove('selected'));
+            const thumb = document.getElementById(`ot-${orderId}`);
+            if (thumb) thumb.classList.add('selected');
+
+            try {
+                const order = await api.get(`/orders/${orderId}`);
+                orderItems = order.items || [];
+
+                // Order detail
+                document.getElementById('order-detail-card').style.display = 'block';
+                document.getElementById('order-detail-content').innerHTML = `
+          <div style="margin-bottom:0.8rem"><strong>Table:</strong> ${order.table_id} &nbsp;|&nbsp; <strong>Status:</strong> <span class="badge badge-${order.status?.toLowerCase()}">${order.status}</span></div>
+          <table class="data-table">
+            <thead><tr><th>Item</th><th>Category</th><th>Qty</th><th>Price</th><th>Amount</th></tr></thead>
+            <tbody>${orderItems.map(i => `
+              <tr>
+                <td>${i.name}</td>
+                <td>${i.category}</td>
+                <td>${i.quantity}</td>
+                <td>₹${parseFloat(i.price).toFixed(2)}</td>
+                <td style="color:var(--gold); font-weight:600">₹${(i.price * i.quantity).toFixed(2)}</td>
+              </tr>`).join('')}
+            </tbody>
+          </table>`;
+
+                generateBillSummary(order);
+            } catch (err) { Toast.error(err.message); }
+        }
+
+        function generateBillSummary(order) {
+            const subtotal = orderItems.reduce((s, i) => s + (i.price * i.quantity), 0);
+            const gst = subtotal * 0.05;
+            const total = subtotal + gst;
+
+            document.getElementById('bill-summary').innerHTML = `
+        <div class="bill-line"><span>Order #${order.id}</span><span>Table ${order.table_id}</span></div>
+        ${orderItems.map(i => `
+          <div class="bill-line">
+            <span>${i.name} x${i.quantity}</span>
+            <span>₹${(i.price * i.quantity).toFixed(2)}</span>
+          </div>`).join('')}
+        <div class="bill-line"><span>Subtotal</span><span>₹${subtotal.toFixed(2)}</span></div>
+        <div class="bill-line"><span>GST (5%)</span><span>₹${gst.toFixed(2)}</span></div>
+        <div class="bill-total-line"><span>TOTAL AMOUNT</span><span>₹${total.toFixed(2)}</span></div>
+        <div>
+          <label class="form-label" style="margin-top:0.5rem">Payment Mode</label>
+          <div class="pay-mode">
+            <button class="pay-btn selected" id="pay-cash" onclick="selectPay(this,'Cash')"><i class="fas fa-money-bill-wave"></i><br>Cash</button>
+            <button class="pay-btn" id="pay-upi" onclick="selectPay(this,'UPI')"><i class="fas fa-qrcode"></i><br>UPI</button>
+            <button class="pay-btn" id="pay-card" onclick="selectPay(this,'Card')"><i class="fas fa-credit-card"></i><br>Card</button>
+          </div>
+        </div>
+        <div style="display:flex; gap:0.7rem; margin-top:0.8rem">
+          <button class="btn btn-primary w-100" onclick="generateInvoice()"><i class="fas fa-file-invoice-dollar"></i> Generate Invoice</button>
+          <button class="btn btn-gold btn-sm" onclick="printInvoice()" title="Print"><i class="fas fa-print"></i></button>
+        </div>`;
+
+            // HTML invoice preview
+            generateHtmlInvoice(order, orderItems, subtotal, gst, total);
+        }
+
+        function selectPay(btn, mode) {
+            selectedPayMode = mode;
+            document.querySelectorAll('.pay-btn').forEach(b => b.classList.remove('selected'));
+            btn.classList.add('selected');
+        }
+
+        function generateHtmlInvoice(order, items, subtotal, gst, total) {
+            const now = new Date();
+            const invEl = document.getElementById('invoice-preview');
+            invEl.classList.add('show');
+            invEl.innerHTML = `
+        <div class="inv-header">
+          <h2>🏨 Hotel Shauryawada</h2>
+          <p>Famous Non-Veg Restaurant & Hotel | Pune, Maharashtra</p>
+          <p>Ph: +91 98765 43210 | GST: 27ABCDE1234F1Z5</p>
+        </div>
+        <div class="inv-body">
+          <div style="display:flex; justify-content:space-between; margin-bottom:1rem; font-size:0.82rem">
+            <div><strong>TAX INVOICE</strong><br>Order #${order.id}<br>Table: ${order.table_id}</div>
+            <div style="text-align:right">${now.toLocaleDateString('en-IN')}<br>${now.toLocaleTimeString('en-IN')}</div>
+          </div>
+          <table class="inv-items-table">
+            <thead><tr><th>Item</th><th>Qty</th><th>Rate</th><th>Amount</th></tr></thead>
+            <tbody>${items.map(i => `
+              <tr><td>${i.name}</td><td>${i.quantity}</td><td>₹${parseFloat(i.price).toFixed(2)}</td><td>₹${(i.price * i.quantity).toFixed(2)}</td></tr>
+            `).join('')}</tbody>
+          </table>
+          <table class="inv-total-table">
+            <tr><td>Subtotal</td><td style="text-align:right">₹${subtotal.toFixed(2)}</td></tr>
+            <tr><td>GST (5%)</td><td style="text-align:right">₹${gst.toFixed(2)}</td></tr>
+            <tr class="grand-total"><td>TOTAL</td><td style="text-align:right">₹${total.toFixed(2)}</td></tr>
+          </table>
+          <div style="margin-top:1rem; padding:0.8rem; background:#FFF5E6; border-radius:6px; font-size:0.8rem; color:#333; text-align:center">
+            <strong>Payment:</strong> ${selectedPayMode} &nbsp;|&nbsp; Thank you for dining at Hotel Shauryawada!
+          </div>
+        </div>`;
+        }
+
+        async function generateInvoice() {
+            if (!selectedOrderId) return Toast.warning('Select an order first');
+            try {
+                Toast.info('Generating PDF invoice...');
+                const token = Auth.getToken();
+                const res = await fetch(`http://localhost:3000/api/billing/generate`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+                    body: JSON.stringify({ order_id: selectedOrderId, payment_mode: selectedPayMode })
+                });
+                if (!res.ok) { const e = await res.json(); throw new Error(e.error); }
+                const blob = await res.blob();
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url; a.download = `Invoice_Order_${selectedOrderId}.pdf`; a.click();
+                Toast.success('PDF invoice downloaded!');
+                loadBillingOrders();
+            } catch (err) { Toast.error('Invoice error: ' + err.message); }
+        }
+
+        function printInvoice() {
+            const el = document.getElementById('invoice-preview');
+            if (!el.classList.contains('show')) return Toast.warning('Generate a bill first');
+            const w = window.open('', '_blank');
+            w.document.write(`<html><head><title>Invoice</title>
+        <style>
+          body{font-family:Arial;margin:0;background:white;color:#1A0A00}
+          .inv-header{background:#C0392B;color:#FFF5E6;padding:1.5rem;text-align:center}
+          .inv-header h2{font-size:1.4rem;margin:0 0 4px}
+          .inv-header p{font-size:0.8rem;margin:2px 0}
+          .inv-body{padding:1.2rem}
+          table{width:100%;border-collapse:collapse;font-size:0.82rem;margin:1rem 0}
+          th{background:#E67E22;color:white;padding:6px 10px;text-align:left}
+          td{padding:6px 10px;border-bottom:1px solid #eee}
+          .grand-total td{background:#C0392B;color:white;font-weight:800;font-size:1rem;padding:8px 10px}
+        </style></head><body>${el.innerHTML}</body></html>`);
+            w.document.close();
+            w.print();
+        }
+
+        loadBillingOrders();
+    </script>
+</body>
+
+</html>

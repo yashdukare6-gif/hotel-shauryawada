@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bookings | Hotel Shauryawada</title>
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        .booking-layout {
+            display: grid;
+            grid-template-columns: 380px 1fr;
+            gap: 1.5rem;
+        }
+
+        @media(max-width:900px) {
+            .booking-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .filter-bar {
+            display: flex;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .booking-row {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            padding: 14px 16px;
+            border-bottom: 1px solid rgba(241, 196, 15, 0.08);
+        }
+
+        .booking-row:hover {
+            background: rgba(255, 245, 230, 0.04);
+        }
+
+        .booking-row-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .booking-guest {
+            font-weight: 600;
+            color: var(--cream);
+        }
+
+        .booking-meta {
+            font-size: 0.78rem;
+            color: rgba(255, 245, 230, 0.6);
+            margin-top: 3px;
+        }
+
+        .booking-actions {
+            display: flex;
+            gap: 0.4rem;
+            margin-top: 8px;
+            flex-wrap: wrap;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        @media(max-width:480px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 3rem 1rem;
+        }
+
+        .empty-state i {
+            font-size: 3.5rem;
+            color: rgba(241, 196, 15, 0.3);
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .empty-state p {
+            color: rgba(255, 245, 230, 0.5);
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="navbar-brand">
+            <div class="navbar-logo">🏨</div>
+            <div>
+                <h1>Hotel Shauryawada</h1><span>MANAGEMENT SYSTEM</span>
+            </div>
+        </div>
+        <ul class="navbar-nav">
+            <li><a href="admin/dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+            <li><a href="seating.html"><i class="fas fa-chair"></i> Seating</a></li>
+            <li><a href="booking.html" class="active"><i class="fas fa-calendar-check"></i> Bookings</a></li>
+            <li><a href="menu.html"><i class="fas fa-utensils"></i> Menu</a></li>
+            <li><a href="orders.html"><i class="fas fa-receipt"></i> Orders</a></li>
+            <li><a href="parking.html"><i class="fas fa-car"></i> Parking</a></li>
+            <li><a href="billing.html"><i class="fas fa-file-invoice-dollar"></i> Billing</a></li>
+        </ul>
+        <div class="navbar-user">
+            <div class="user-badge"></div>
+            <button class="btn-logout" id="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+        </div>
+    </nav>
+
+    <div class="page-wrapper">
+        <div class="page-header">
+            <div class="page-title">
+                <div class="page-title-icon">📅</div>
+                <div>
+                    <h2>Booking & Reservations</h2>
+                    <p>Manage guest reservations and table assignments</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-content">
+            <div class="booking-layout">
+                <!-- New Booking Form -->
+                <div class="card" style="align-self: start; position: sticky; top: calc(var(--nav-height) + 1rem);">
+                    <h3 style="margin-bottom:1.5rem"><i class="fas fa-plus-circle" style="color:var(--saffron)"></i> New
+                        Reservation</h3>
+                    <form id="booking-form">
+                        <div class="form-group">
+                            <label class="form-label"><i class="fas fa-user"></i> Guest Name *</label>
+                            <input type="text" id="guest_name" class="form-control" placeholder="Enter guest name"
+                                required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label"><i class="fas fa-phone"></i> Phone Number *</label>
+                            <input type="tel" id="phone" class="form-control" placeholder="+91 XXXXX XXXXX" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label"><i class="fas fa-calendar"></i> Date *</label>
+                                <input type="date" id="booking_date" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label"><i class="fas fa-clock"></i> Time *</label>
+                                <input type="time" id="booking_time" class="form-control" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label"><i class="fas fa-users"></i> Guests *</label>
+                                <input type="number" id="guest_count" class="form-control" min="1" max="30"
+                                    placeholder="2" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label"><i class="fas fa-chair"></i> Table</label>
+                                <select id="table_id" class="form-control">
+                                    <option value="">Auto Assign</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label"><i class="fas fa-sticky-note"></i> Notes</label>
+                            <textarea id="notes" class="form-control" rows="2"
+                                placeholder="Special requests, dietary info..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100"><i class="fas fa-calendar-plus"></i> Confirm
+                            Booking</button>
+                    </form>
+                </div>
+
+                <!-- Bookings List -->
+                <div>
+                    <div class="card mb-2">
+                        <div class="filter-bar">
+                            <input type="date" id="filter-date" class="form-control" style="width:180px">
+                            <select id="filter-status" class="form-control" style="width:160px">
+                                <option value="">All Statuses</option>
+                                <option value="Pending">Pending</option>
+                                <option value="Confirmed">Confirmed</option>
+                                <option value="Cancelled">Cancelled</option>
+                            </select>
+                            <button class="btn btn-primary btn-sm" onclick="loadBookings()"><i
+                                    class="fas fa-search"></i> Filter</button>
+                            <button class="btn btn-outline btn-sm" onclick="clearFilters()"><i class="fas fa-times"></i>
+                                Clear</button>
+                            <span id="booking-count"
+                                style="font-size:0.82rem; color:var(--cream-dark); margin-left: auto;"></span>
+                        </div>
+                    </div>
+
+                    <div class="card" style="padding:0; overflow:hidden">
+                        <div id="bookings-list">
+                            <div class="spinner"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+        Auth.requireAuth();
+
+        // Set default date to today
+        document.getElementById('booking_date').value = DateUtils.today();
+        document.getElementById('filter-date').value = DateUtils.today();
+
+        async function loadTables() {
+            const tables = await api.get('/tables');
+            const sel = document.getElementById('table_id');
+            sel.innerHTML = '<option value="">Auto Assign</option>' +
+                tables.filter(t => t.status === 'Available').map(t =>
+                    `<option value="${t.id}">${t.id} — ${t.zone} (${t.capacity} seats)</option>`
+                ).join('');
+        }
+
+        async function loadBookings() {
+            const date = document.getElementById('filter-date').value;
+            const status = document.getElementById('filter-status').value;
+            let path = '/bookings?';
+            if (date) path += `date=${date}&`;
+            if (status) path += `status=${status}`;
+
+            try {
+                const bookings = await api.get(path);
+                document.getElementById('booking-count').textContent = `${bookings.length} booking(s) found`;
+                const el = document.getElementById('bookings-list');
+                if (!bookings.length) {
+                    el.innerHTML = `<div class="empty-state"><i class="fas fa-calendar-times"></i><h3 style="color:rgba(241,196,15,0.5)">No Bookings Found</h3><p>Try changing the date filter or add a new reservation.</p></div>`;
+                    return;
+                }
+                el.innerHTML = bookings.map(b => `
+          <div class="booking-row">
+            <div class="booking-row-header">
+              <div>
+                <span class="booking-guest"><i class="fas fa-user"></i> ${b.guest_name}</span>
+                <span style="font-size:0.78rem; color:var(--cream-dark); margin-left:8px">${b.phone}</span>
+              </div>
+              <span class="badge badge-${b.status?.toLowerCase()}">${b.status}</span>
+            </div>
+            <div class="booking-meta">
+              <i class="fas fa-calendar"></i> ${DateUtils.format(b.booking_date)}
+              &nbsp;|&nbsp;<i class="fas fa-clock"></i> ${DateUtils.formatTime(b.booking_time)}
+              &nbsp;|&nbsp;<i class="fas fa-users"></i> ${b.guest_count} guests
+              ${b.table_id ? `&nbsp;|&nbsp;<i class="fas fa-chair"></i> ${b.table_id} (${b.zone})` : ''}
+              ${b.notes ? `<br><i class="fas fa-sticky-note"></i> ${b.notes}` : ''}
+            </div>
+            <div class="booking-actions">
+              ${b.status === 'Pending' ? `
+                <button class="btn btn-success btn-sm" onclick="updateBooking(${b.id},'Confirmed')"><i class="fas fa-check"></i> Confirm</button>
+                <button class="btn btn-danger btn-sm" onclick="updateBooking(${b.id},'Cancelled')"><i class="fas fa-times"></i> Cancel</button>
+              ` : ''}
+              ${b.status === 'Confirmed' ? `<button class="btn btn-saffron btn-sm" onclick="window.location.href='orders.html?table=${b.table_id || ''}'"><i class="fas fa-receipt"></i> Create Order</button>` : ''}
+              <button class="btn btn-outline btn-sm" onclick="deleteBooking(${b.id})"><i class="fas fa-trash"></i></button>
+            </div>
+          </div>`).join('');
+            } catch (err) {
+                Toast.error('Failed to load bookings: ' + err.message);
+            }
+        }
+
+        function clearFilters() {
+            document.getElementById('filter-date').value = '';
+            document.getElementById('filter-status').value = '';
+            loadBookings();
+        }
+
+        async function updateBooking(id, status) {
+            try {
+                await api.patch(`/bookings/${id}`, { status });
+                Toast.success(`Booking ${status.toLowerCase()} successfully`);
+                loadBookings();
+            } catch (err) { Toast.error(err.message); }
+        }
+
+        async function deleteBooking(id) {
+            if (!confirm('Delete this booking?')) return;
+            try {
+                await api.delete(`/bookings/${id}`);
+                Toast.success('Booking deleted');
+                loadBookings();
+            } catch (err) { Toast.error(err.message); }
+        }
+
+        document.getElementById('booking-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            try {
+                await api.post('/bookings', {
+                    guest_name: document.getElementById('guest_name').value,
+                    phone: document.getElementById('phone').value,
+                    booking_date: document.getElementById('booking_date').value,
+                    booking_time: document.getElementById('booking_time').value,
+                    guest_count: parseInt(document.getElementById('guest_count').value),
+                    table_id: document.getElementById('table_id').value || null,
+                    notes: document.getElementById('notes').value
+                });
+                Toast.success('Booking created successfully!');
+                e.target.reset();
+                document.getElementById('booking_date').value = DateUtils.today();
+                loadTables();
+                loadBookings();
+            } catch (err) { Toast.error(err.message); }
+        });
+
+        loadTables();
+        loadBookings();
+    </script>
+</body>
+
+</html>

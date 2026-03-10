@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu | Hotel Shauryawada</title>
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        .menu-layout {
+            display: grid;
+            grid-template-columns: 340px 1fr;
+            gap: 1.5rem;
+        }
+
+        @media(max-width:960px) {
+            .menu-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .category-tabs {
+            display: flex;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.5rem;
+        }
+
+        .cat-tab {
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: 1px solid rgba(241, 196, 15, 0.3);
+            color: var(--cream-dark);
+            background: transparent;
+            transition: all 0.2s ease;
+        }
+
+        .cat-tab:hover,
+        .cat-tab.active {
+            background: var(--maroon);
+            border-color: var(--maroon);
+            color: var(--cream);
+        }
+
+        .menu-items-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .menu-item-card {
+            background: var(--charcoal-mid);
+            border: 1px solid rgba(241, 196, 15, 0.15);
+            border-radius: var(--radius);
+            overflow: hidden;
+            transition: all 0.25s ease;
+            position: relative;
+        }
+
+        .menu-item-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            border-color: rgba(241, 196, 15, 0.35);
+        }
+
+        .menu-item-card.unavailable {
+            opacity: 0.55;
+        }
+
+        .item-img {
+            width: 100%;
+            height: 130px;
+            object-fit: cover;
+            background: linear-gradient(135deg, var(--charcoal-soft), var(--charcoal-mid));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+        }
+
+        .item-body {
+            padding: 0.9rem;
+        }
+
+        .item-name {
+            font-weight: 700;
+            font-size: 0.88rem;
+            color: var(--cream);
+            margin-bottom: 4px;
+        }
+
+        .item-cat {
+            font-size: 0.72rem;
+            color: var(--saffron);
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .item-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 0.9rem 0.9rem;
+        }
+
+        .item-price {
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: var(--gold);
+        }
+
+        .item-actions {
+            display: flex;
+            gap: 0.4rem;
+        }
+
+        .popular-ribbon {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: linear-gradient(135deg, var(--gold), var(--saffron));
+            color: var(--charcoal);
+            font-size: 0.65rem;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 10px;
+        }
+
+        .unavail-ribbon {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: rgba(100, 100, 100, 0.8);
+            color: #ccc;
+            font-size: 0.65rem;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 10px;
+        }
+
+        .cat-emoji {
+            font-size: 1.1rem;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="navbar-brand">
+            <div class="navbar-logo">🏨</div>
+            <div>
+                <h1>Hotel Shauryawada</h1><span>MANAGEMENT SYSTEM</span>
+            </div>
+        </div>
+        <ul class="navbar-nav">
+            <li><a href="admin/dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+            <li><a href="seating.html"><i class="fas fa-chair"></i> Seating</a></li>
+            <li><a href="booking.html"><i class="fas fa-calendar-check"></i> Bookings</a></li>
+            <li><a href="menu.html" class="active"><i class="fas fa-utensils"></i> Menu</a></li>
+            <li><a href="orders.html"><i class="fas fa-receipt"></i> Orders</a></li>
+            <li><a href="parking.html"><i class="fas fa-car"></i> Parking</a></li>
+            <li><a href="billing.html"><i class="fas fa-file-invoice-dollar"></i> Billing</a></li>
+        </ul>
+        <div class="navbar-user">
+            <div class="user-badge"></div>
+            <button class="btn-logout" id="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+        </div>
+    </nav>
+
+    <div class="page-wrapper">
+        <div class="page-header">
+            <div class="page-title">
+                <div class="page-title-icon">🍖</div>
+                <div>
+                    <h2>Menu Management</h2>
+                    <p>Add, edit, or toggle availability of food items</p>
+                </div>
+            </div>
+            <button class="btn btn-saffron" onclick="openAddModal()"><i class="fas fa-plus"></i> Add Item</button>
+        </div>
+
+        <div class="section-content">
+            <div class="menu-layout">
+                <!-- Form Panel (for add/edit) -->
+                <div id="form-panel" class="card"
+                    style="align-self: start; position: sticky; top: calc(var(--nav-height) + 1rem);">
+                    <h3 style="margin-bottom: 1.2rem" id="form-title"><i class="fas fa-plus-circle"
+                            style="color:var(--saffron)"></i> Add New Item</h3>
+                    <form id="menu-form">
+                        <input type="hidden" id="edit-item-id">
+                        <div class="form-group">
+                            <label class="form-label">Item Name *</label>
+                            <input type="text" id="item-name" class="form-control" placeholder="e.g. Chicken Tikka"
+                                required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Category *</label>
+                            <select id="item-category" class="form-control" required>
+                                <option value="">Select Category</option>
+                                <option value="Starters">🔥 Starters</option>
+                                <option value="Main Course">🍛 Main Course</option>
+                                <option value="Biryani">🍚 Biryani</option>
+                                <option value="Tandoor">🔴 Tandoor</option>
+                                <option value="Drinks">🥤 Drinks</option>
+                                <option value="Desserts">🍮 Desserts</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Price (₹) *</label>
+                            <input type="number" id="item-price" class="form-control" min="1" placeholder="280"
+                                required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Image URL (optional)</label>
+                            <input type="url" id="item-image" class="form-control" placeholder="https://...">
+                        </div>
+                        <div style="display:flex; gap:1rem; margin-bottom:1.2rem">
+                            <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-size:0.88rem">
+                                <input type="checkbox" id="item-available" checked style="accent-color:var(--maroon)">
+                                <span>Available</span>
+                            </label>
+                            <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-size:0.88rem">
+                                <input type="checkbox" id="item-popular" style="accent-color:var(--gold)">
+                                <span>⭐ Popular</span>
+                            </label>
+                        </div>
+                        <div style="display:flex; gap:0.8rem">
+                            <button type="submit" class="btn btn-primary w-100"><i class="fas fa-save"></i> Save
+                                Item</button>
+                            <button type="button" class="btn btn-outline" onclick="resetForm()"
+                                style="padding:9px 14px"><i class="fas fa-times"></i></button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Menu Display -->
+                <div>
+                    <!-- Category Filter -->
+                    <div class="category-tabs" id="cat-tabs">
+                        <button class="cat-tab active" data-cat="" onclick="filterCategory(this, '')">🍽️ All</button>
+                        <button class="cat-tab" data-cat="Starters" onclick="filterCategory(this, 'Starters')">🔥
+                            Starters</button>
+                        <button class="cat-tab" data-cat="Main Course" onclick="filterCategory(this, 'Main Course')">🍛
+                            Main Course</button>
+                        <button class="cat-tab" data-cat="Biryani" onclick="filterCategory(this, 'Biryani')">🍚
+                            Biryani</button>
+                        <button class="cat-tab" data-cat="Tandoor" onclick="filterCategory(this, 'Tandoor')">🔴
+                            Tandoor</button>
+                        <button class="cat-tab" data-cat="Drinks" onclick="filterCategory(this, 'Drinks')">🥤
+                            Drinks</button>
+                        <button class="cat-tab" data-cat="Desserts" onclick="filterCategory(this, 'Desserts')">🍮
+                            Desserts</button>
+                    </div>
+                    <div class="menu-items-grid" id="menu-grid">
+                        <div class="spinner"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+        Auth.requireAuth();
+        let allMenuItems = [];
+        let activeCategory = '';
+        const catEmojis = { Starters: '🔥', 'Main Course': '🍛', Biryani: '🍚', Tandoor: '🔴', Drinks: '🥤', Desserts: '🍮' };
+
+        function filterCategory(btn, cat) {
+            activeCategory = cat;
+            document.querySelectorAll('.cat-tab').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            renderMenu(allMenuItems.filter(i => !cat || i.category === cat));
+        }
+
+        function renderMenu(items) {
+            const grid = document.getElementById('menu-grid');
+            if (!items.length) {
+                grid.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding:2rem; color:rgba(255,245,230,0.4)"><i class="fas fa-utensils" style="font-size:3rem; margin-bottom:1rem; display:block"></i>No items found</div>';
+                return;
+            }
+            grid.innerHTML = items.map(item => `
+        <div class="menu-item-card ${!item.is_available ? 'unavailable' : ''}">
+          ${item.is_popular ? '<div class="popular-ribbon">⭐ Popular</div>' : ''}
+          ${!item.is_available ? '<div class="unavail-ribbon">Unavailable</div>' : ''}
+          <div class="item-img">${item.image_url ? `<img src="${item.image_url}" alt="${item.name}" style="width:100%;height:130px;object-fit:cover" onerror="this.remove()">` : catEmojis[item.category] || '🍽️'}</div>
+          <div class="item-body">
+            <div class="item-cat"><i class="fas fa-tag"></i> ${item.category}</div>
+            <div class="item-name">${item.name}</div>
+          </div>
+          <div class="item-footer">
+            <div class="item-price">₹${item.price}</div>
+            <div class="item-actions">
+              <button class="btn btn-outline btn-sm" onclick="editItem(${item.id})" title="Edit"><i class="fas fa-edit"></i></button>
+              <button class="btn btn-saffron btn-sm" onclick="toggleAvail(${item.id}, ${!item.is_available})" title="Toggle"><i class="fas fa-${item.is_available ? 'eye-slash' : 'eye'}"></i></button>
+              <button class="btn btn-danger btn-sm" onclick="deleteItem(${item.id})" title="Delete"><i class="fas fa-trash"></i></button>
+            </div>
+          </div>
+        </div>`).join('');
+        }
+
+        async function loadMenu() {
+            try {
+                allMenuItems = await api.get('/menu');
+                renderMenu(allMenuItems.filter(i => !activeCategory || i.category === activeCategory));
+            } catch (err) { Toast.error('Failed to load menu: ' + err.message); }
+        }
+
+        function resetForm() {
+            document.getElementById('menu-form').reset();
+            document.getElementById('edit-item-id').value = '';
+            document.getElementById('form-title').innerHTML = '<i class="fas fa-plus-circle" style="color:var(--saffron)"></i> Add New Item';
+            document.getElementById('item-available').checked = true;
+        }
+
+        function editItem(id) {
+            const item = allMenuItems.find(i => i.id === id);
+            if (!item) return;
+            document.getElementById('edit-item-id').value = id;
+            document.getElementById('item-name').value = item.name;
+            document.getElementById('item-category').value = item.category;
+            document.getElementById('item-price').value = item.price;
+            document.getElementById('item-image').value = item.image_url || '';
+            document.getElementById('item-available').checked = !!item.is_available;
+            document.getElementById('item-popular').checked = !!item.is_popular;
+            document.getElementById('form-title').innerHTML = '<i class="fas fa-edit" style="color:var(--saffron)"></i> Edit Item';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        async function toggleAvail(id, newAvail) {
+            try {
+                await api.patch(`/menu/${id}`, { is_available: newAvail });
+                Toast.success(newAvail ? 'Item marked available' : 'Item marked unavailable');
+                loadMenu();
+            } catch (err) { Toast.error(err.message); }
+        }
+
+        async function deleteItem(id) {
+            if (!confirm('Delete this menu item?')) return;
+            try {
+                await api.delete(`/menu/${id}`);
+                Toast.success('Item deleted');
+                loadMenu();
+            } catch (err) { Toast.error(err.message); }
+        }
+
+        document.getElementById('menu-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const id = document.getElementById('edit-item-id').value;
+            const body = {
+                name: document.getElementById('item-name').value,
+                category: document.getElementById('item-category').value,
+                price: parseFloat(document.getElementById('item-price').value),
+                image_url: document.getElementById('item-image').value || null,
+                is_available: document.getElementById('item-available').checked,
+                is_popular: document.getElementById('item-popular').checked
+            };
+            try {
+                if (id) {
+                    await api.patch(`/menu/${id}`, body);
+                    Toast.success('Item updated');
+                } else {
+                    await api.post('/menu', body);
+                    Toast.success('Item added to menu');
+                }
+                resetForm();
+                loadMenu();
+            } catch (err) { Toast.error(err.message); }
+        });
+
+        loadMenu();
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seating Plan | Hotel Shauryawada</title>
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        .zone-section {
+            margin-bottom: 2rem;
+        }
+
+        .zone-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 1rem;
+            padding: 10px 14px;
+            border-radius: var(--radius-sm);
+            font-weight: 700;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .zone-header.indoor {
+            background: rgba(93, 173, 226, 0.15);
+            border: 1px solid rgba(93, 173, 226, 0.3);
+            color: #5DADE2;
+        }
+
+        .zone-header.outdoor {
+            background: rgba(88, 214, 141, 0.15);
+            border: 1px solid rgba(88, 214, 141, 0.3);
+            color: #58D68D;
+        }
+
+        .zone-header.vip {
+            background: rgba(241, 196, 15, 0.15);
+            border: 1px solid rgba(241, 196, 15, 0.3);
+            color: var(--gold);
+        }
+
+        .tables-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+            gap: 1rem;
+        }
+
+        .table-card {
+            background: var(--charcoal-mid);
+            border: 2px solid transparent;
+            border-radius: var(--radius);
+            padding: 1rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            position: relative;
+        }
+
+        .table-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+        }
+
+        .table-card.available {
+            border-color: #27AE60;
+        }
+
+        .table-card.occupied {
+            border-color: var(--maroon);
+        }
+
+        .table-card.reserved {
+            border-color: var(--saffron);
+        }
+
+        .table-icon {
+            font-size: 2rem;
+            margin-bottom: 6px;
+        }
+
+        .table-id {
+            font-weight: 700;
+            font-size: 1rem;
+            color: var(--cream);
+        }
+
+        .table-cap {
+            font-size: 0.75rem;
+            color: rgba(255, 245, 230, 0.6);
+            margin: 2px 0;
+        }
+
+        .table-status-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            margin: 6px auto 0;
+        }
+
+        .table-status-dot.available {
+            background: #27AE60;
+            box-shadow: 0 0 8px #27AE60;
+        }
+
+        .table-status-dot.occupied {
+            background: #E74C3C;
+            box-shadow: 0 0 8px #E74C3C;
+        }
+
+        .table-status-dot.reserved {
+            background: #F39C12;
+            box-shadow: 0 0 8px #F39C12;
+        }
+
+        .legend {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.82rem;
+        }
+
+        .legend-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .summary-chips {
+            display: flex;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+        }
+
+        .chip {
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 0.82rem;
+            font-weight: 600;
+        }
+
+        .chip-available {
+            background: rgba(39, 174, 96, 0.2);
+            color: #2ECC71;
+            border: 1px solid rgba(39, 174, 96, 0.4);
+        }
+
+        .chip-occupied {
+            background: rgba(192, 57, 43, 0.2);
+            color: #E74C3C;
+            border: 1px solid rgba(192, 57, 43, 0.4);
+        }
+
+        .chip-reserved {
+            background: rgba(230, 126, 34, 0.2);
+            color: #F39C12;
+            border: 1px solid rgba(230, 126, 34, 0.4);
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="navbar-brand">
+            <div class="navbar-logo">🏨</div>
+            <div>
+                <h1>Hotel Shauryawada</h1><span>MANAGEMENT SYSTEM</span>
+            </div>
+        </div>
+        <ul class="navbar-nav">
+            <li><a href="admin/dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+            <li><a href="seating.html" class="active"><i class="fas fa-chair"></i> Seating</a></li>
+            <li><a href="booking.html"><i class="fas fa-calendar-check"></i> Bookings</a></li>
+            <li><a href="menu.html"><i class="fas fa-utensils"></i> Menu</a></li>
+            <li><a href="orders.html"><i class="fas fa-receipt"></i> Orders</a></li>
+            <li><a href="parking.html"><i class="fas fa-car"></i> Parking</a></li>
+            <li><a href="billing.html"><i class="fas fa-file-invoice-dollar"></i> Billing</a></li>
+            <li><a href="location.html"><i class="fas fa-map-marker-alt"></i> Location</a></li>
+        </ul>
+        <div class="navbar-user">
+            <div class="user-badge"></div>
+            <button class="btn-logout" id="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+        </div>
+    </nav>
+
+    <div class="page-wrapper">
+        <div class="page-header">
+            <div class="page-title">
+                <div class="page-title-icon">🪑</div>
+                <div>
+                    <h2>Seating Floor Plan</h2>
+                    <p>Visual table management — 30 Tables across 3 zones</p>
+                </div>
+            </div>
+            <div class="d-flex gap-2 align-center">
+                <div class="summary-chips">
+                    <span class="chip chip-available"><i class="fas fa-circle" style="font-size:0.6rem"></i> <span
+                            id="count-available">0</span> Available</span>
+                    <span class="chip chip-occupied"><i class="fas fa-circle" style="font-size:0.6rem"></i> <span
+                            id="count-occupied">0</span> Occupied</span>
+                    <span class="chip chip-reserved"><i class="fas fa-circle" style="font-size:0.6rem"></i> <span
+                            id="count-reserved">0</span> Reserved</span>
+                </div>
+                <button class="btn btn-outline btn-sm" onclick="loadTables()"><i class="fas fa-sync-alt"></i>
+                    Refresh</button>
+            </div>
+        </div>
+
+        <div class="section-content">
+            <!-- Legend -->
+            <div class="card mb-3">
+                <div class="legend">
+                    <div class="legend-item">
+                        <div class="legend-dot" style="background:#27AE60"></div> Available
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-dot" style="background:#E74C3C"></div> Occupied
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-dot" style="background:#F39C12"></div> Reserved
+                    </div>
+                    <div class="legend-item"><i class="fas fa-home" style="color:#5DADE2"></i> Indoor (T01-T15)</div>
+                    <div class="legend-item"><i class="fas fa-tree" style="color:#58D68D"></i> Outdoor (T16-T24)</div>
+                    <div class="legend-item"><i class="fas fa-crown" style="color:var(--gold)"></i> VIP (T25-T30)</div>
+                    <div class="legend-item"><i class="fas fa-users" style="color:var(--cream-dark)"></i> Click table to
+                        manage</div>
+                </div>
+            </div>
+
+            <!-- Floor Plan -->
+            <div id="floor-plan">
+                <div class="spinner"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Table Action Modal -->
+    <div id="table-modal" class="modal-overlay hidden">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 id="modal-table-title">Table T01</h3>
+                <button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+            </div>
+            <div id="modal-table-info"
+                style="margin-bottom:1.5rem; padding:1rem; background:rgba(255,245,230,0.05); border-radius:var(--radius-sm)">
+            </div>
+            <div class="form-group">
+                <label class="form-label">Update Table Status</label>
+                <select id="status-select" class="form-control">
+                    <option value="Available">✅ Available</option>
+                    <option value="Occupied">🔴 Occupied</option>
+                    <option value="Reserved">🟡 Reserved</option>
+                </select>
+            </div>
+            <div style="margin-top:1rem; display:flex; gap:0.8rem">
+                <button class="btn btn-primary w-100" onclick="updateTableStatus()"><i class="fas fa-save"></i> Update
+                    Status</button>
+                <button class="btn btn-saffron w-100" onclick="goToOrders()"><i class="fas fa-receipt"></i> New
+                    Order</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+        Auth.requireAuth();
+        let selectedTableId = null;
+        let allTables = [];
+
+        function getTableIcon(zone) {
+            return zone === 'VIP' ? '👑' : zone === 'Outdoor' ? '🌿' : '🪑';
+        }
+
+        function renderFloorPlan(tables) {
+            allTables = tables;
+            // Update counts
+            document.getElementById('count-available').textContent = tables.filter(t => t.status === 'Available').length;
+            document.getElementById('count-occupied').textContent = tables.filter(t => t.status === 'Occupied').length;
+            document.getElementById('count-reserved').textContent = tables.filter(t => t.status === 'Reserved').length;
+
+            const zones = ['Indoor', 'Outdoor', 'VIP'];
+            const fp = document.getElementById('floor-plan');
+            fp.innerHTML = zones.map(zone => {
+                const zoneTables = tables.filter(t => t.zone === zone);
+                return `
+          <div class="zone-section">
+            <div class="zone-header ${zone.toLowerCase()}">
+              <i class="fas fa-${zone === 'VIP' ? 'crown' : zone === 'Outdoor' ? 'tree' : 'home'}"></i>
+              ${zone} Zone — ${zoneTables.length} Tables
+            </div>
+            <div class="tables-grid">
+              ${zoneTables.map(t => `
+                <div class="table-card ${t.status.toLowerCase()}" onclick="openTableModal('${t.id}')">
+                  <div class="table-icon">${getTableIcon(t.zone)}</div>
+                  <div class="table-id">${t.id}</div>
+                  <div class="table-cap"><i class="fas fa-users"></i> ${t.capacity} seats</div>
+                  <span class="badge badge-${t.status.toLowerCase()}" style="font-size:0.7rem">${t.status}</span>
+                  <div class="table-status-dot ${t.status.toLowerCase()}"></div>
+                </div>`).join('')}
+            </div>
+          </div>`;
+            }).join('');
+        }
+
+        async function loadTables() {
+            try {
+                const tables = await api.get('/tables');
+                renderFloorPlan(tables);
+            } catch (err) {
+                Toast.error('Failed to load tables: ' + err.message);
+            }
+        }
+
+        function openTableModal(tableId) {
+            selectedTableId = tableId;
+            const table = allTables.find(t => t.id === tableId);
+            document.getElementById('modal-table-title').innerHTML = `<i class="fas fa-chair" style="color:var(--saffron)"></i> Table ${tableId}`;
+            document.getElementById('modal-table-info').innerHTML = `
+        <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:0.5rem; text-align:center">
+          <div><div style="font-size:1.3rem">🪑</div><strong>${table.capacity}</strong><br><span style="font-size:0.72rem; color:rgba(255,245,230,0.6)">Seats</span></div>
+          <div><div style="font-size:1.3rem">${table.zone === 'VIP' ? '👑' : table.zone === 'Outdoor' ? '🌿' : '🏠'}</div><strong>${table.zone}</strong><br><span style="font-size:0.72rem; color:rgba(255,245,230,0.6)">Zone</span></div>
+          <div><div style="font-size:1.3rem">${table.status === 'Available' ? '✅' : table.status === 'Occupied' ? '🔴' : '🟡'}</div>
+          <span class="badge badge-${table.status.toLowerCase()}">${table.status}</span><br><span style="font-size:0.72rem; color:rgba(255,245,230,0.6)">Status</span></div>
+        </div>`;
+            document.getElementById('status-select').value = table.status;
+            document.getElementById('table-modal').classList.remove('hidden');
+        }
+
+        function closeModal() { document.getElementById('table-modal').classList.add('hidden'); }
+        function goToOrders() { window.location.href = `orders.html?table=${selectedTableId}`; }
+
+        async function updateTableStatus() {
+            const status = document.getElementById('status-select').value;
+            try {
+                await api.patch(`/tables/${selectedTableId}`, { status });
+                Toast.success(`Table ${selectedTableId} updated to ${status}`);
+                closeModal();
+                await loadTables();
+            } catch (err) {
+                Toast.error('Update failed: ' + err.message);
+            }
+        }
+
+        loadTables();
+    </script>
+</body>
+
+</html>

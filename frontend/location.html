@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Location | Hotel Shauryawada</title>
+    <meta name="description" content="Find Hotel Shauryawada in Pune, Maharashtra — Famous Non-Veg Restaurant">
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        .location-layout {
+            display: grid;
+            grid-template-columns: 1fr 380px;
+            gap: 1.5rem;
+        }
+
+        @media(max-width:900px) {
+            .location-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .map-container {
+            border-radius: var(--radius);
+            overflow: hidden;
+            border: 2px solid rgba(241, 196, 15, 0.3);
+            height: 440px;
+            background: var(--charcoal-mid);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .info-card {
+            padding: 1.5rem;
+        }
+
+        .contact-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            padding: 14px 0;
+            border-bottom: 1px solid rgba(241, 196, 15, 0.1);
+        }
+
+        .contact-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--maroon), var(--maroon-dark));
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            flex-shrink: 0;
+            color: var(--cream);
+        }
+
+        .contact-label {
+            font-size: 0.75rem;
+            color: rgba(255, 245, 230, 0.5);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 3px;
+        }
+
+        .contact-value {
+            color: var(--cream);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .hours-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+            margin-top: 8px;
+            font-size: 0.82rem;
+        }
+
+        .hours-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 5px 0;
+            border-bottom: 1px solid rgba(241, 196, 15, 0.08);
+        }
+
+        .open-now {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(39, 174, 96, 0.15);
+            border: 1px solid rgba(39, 174, 96, 0.4);
+            color: #2ECC71;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.78rem;
+            font-weight: 600;
+        }
+
+        .open-now .dot {
+            width: 6px;
+            height: 6px;
+            background: #2ECC71;
+            border-radius: 50%;
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0;
+            }
+        }
+
+        .specialty-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .specialty-tag {
+            padding: 4px 12px;
+            background: rgba(192, 57, 43, 0.2);
+            border: 1px solid rgba(192, 57, 43, 0.4);
+            border-radius: 20px;
+            font-size: 0.75rem;
+            color: var(--maroon-light);
+        }
+
+        .direction-btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, var(--maroon), var(--saffron));
+            color: var(--cream);
+            border: none;
+            border-radius: var(--radius-sm);
+            font-size: 1rem;
+            font-weight: 700;
+            font-family: var(--font-body);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: all 0.3s;
+            margin-top: 1.2rem;
+        }
+
+        .direction-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(192, 57, 43, 0.4);
+        }
+
+        .nearby-card {
+            padding: 1.2rem;
+            background: rgba(255, 245, 230, 0.04);
+            border-radius: var(--radius-sm);
+            marker-bor: 0.5rem 0 0;
+        }
+
+        .nearby-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 0;
+            font-size: 0.85rem;
+            border-bottom: 1px solid rgba(241, 196, 15, 0.08);
+        }
+
+        .hotel-hero {
+            background: linear-gradient(135deg, var(--charcoal-mid), var(--charcoal-soft));
+            border: 1px solid rgba(241, 196, 15, 0.2);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            text-align: center;
+            margin-bottom: 1.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hotel-hero::before {
+            content: '✿';
+            position: absolute;
+            right: -20px;
+            top: -20px;
+            font-size: 120px;
+            color: rgba(241, 196, 15, 0.05);
+            pointer-events: none;
+        }
+
+        .hotel-hero h2 {
+            font-size: 1.8rem;
+            color: var(--gold);
+        }
+
+        .hotel-hero .tagline {
+            color: var(--saffron);
+            font-size: 0.95rem;
+            margin: 4px 0 12px;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="navbar-brand">
+            <div class="navbar-logo">🏨</div>
+            <div>
+                <h1>Hotel Shauryawada</h1><span>MANAGEMENT SYSTEM</span>
+            </div>
+        </div>
+        <ul class="navbar-nav">
+            <li><a href="admin/dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+            <li><a href="seating.html"><i class="fas fa-chair"></i> Seating</a></li>
+            <li><a href="booking.html"><i class="fas fa-calendar-check"></i> Bookings</a></li>
+            <li><a href="menu.html"><i class="fas fa-utensils"></i> Menu</a></li>
+            <li><a href="orders.html"><i class="fas fa-receipt"></i> Orders</a></li>
+            <li><a href="parking.html"><i class="fas fa-car"></i> Parking</a></li>
+            <li><a href="billing.html"><i class="fas fa-file-invoice-dollar"></i> Billing</a></li>
+            <li><a href="location.html" class="active"><i class="fas fa-map-marker-alt"></i> Location</a></li>
+        </ul>
+        <div class="navbar-user">
+            <div class="user-badge"></div>
+            <button class="btn-logout" id="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+        </div>
+    </nav>
+
+    <div class="page-wrapper">
+        <div class="page-header">
+            <div class="page-title">
+                <div class="page-title-icon">📍</div>
+                <div>
+                    <h2>Hotel Location</h2>
+                    <p>Find us on the map · Pune, Maharashtra</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-content">
+            <!-- Hotel Hero Banner -->
+            <div class="hotel-hero">
+                <div style="font-size:3rem; margin-bottom:0.5rem">🏨</div>
+                <h2>Hotel Shauryawada</h2>
+                <p class="tagline">Famous Non-Veg Restaurant & Hotel — Est. 1995</p>
+                <div style="display:flex; justify-content:center; gap:1rem; flex-wrap:wrap">
+                    <span class="open-now"><span class="dot"></span> Open Now</span>
+                    <span class="specialty-tag">🍖 Non-Veg Specialists</span>
+                    <span class="specialty-tag">🍛 Maharashtrian Cuisine</span>
+                    <span class="specialty-tag">🍚 Famous Biryani</span>
+                </div>
+            </div>
+
+            <div class="location-layout">
+                <!-- Map -->
+                <div>
+                    <div class="card mb-2">
+                        <h3 style="margin-bottom:1rem"><i class="fas fa-map" style="color:var(--saffron)"></i> Location
+                            Map</h3>
+                        <div class="map-container">
+                            <!-- Google Maps Embed — Pune, Maharashtra -->
+                            <iframe
+                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d242153.46789595264!2d73.72629479101563!3d18.52435!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2bf2e67461101%3A0x828d43bf9d9ee343!2sPune%2C%20Maharashtra!5e0!3m2!1sen!2sin!4v1699000000000!5m2!1sen!2sin"
+                                allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+                                title="Hotel Shauryawada Location - Pune"></iframe>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3 style="margin-bottom:1rem"><i class="fas fa-info-circle" style="color:var(--gold)"></i>
+                            About the Hotel</h3>
+                        <p style="margin-bottom:1rem">Hotel Shauryawada has been serving the finest traditional
+                            Maharashtrian non-vegetarian cuisine in Pune since 1995. Known for our bold, authentic
+                            flavors, warm hospitality, and royal ambiance, we are the preferred dining destination for
+                            food lovers across Maharashtra.</p>
+                        <div class="specialty-tags">
+                            <span class="specialty-tag">🥩 Mutton Rassa</span>
+                            <span class="specialty-tag">🍗 Chicken Kolhapuri</span>
+                            <span class="specialty-tag">🐟 Fish Curry</span>
+                            <span class="specialty-tag">🍚 Dum Biryani</span>
+                            <span class="specialty-tag">🔥 Tandoor Specials</span>
+                            <span class="specialty-tag">🍮 Shrikhand</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Info -->
+                <div>
+                    <div class="card mb-2">
+                        <h3 style="margin-bottom:0.5rem"><i class="fas fa-address-card"
+                                style="color:var(--saffron)"></i> Contact & Timing</h3>
+
+                        <div class="contact-row">
+                            <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+                            <div>
+                                <div class="contact-label">Address</div>
+                                <div class="contact-value">Hotel Shauryawada, FC Road, Near Deccan Gymkhana, Pune –
+                                    411004, Maharashtra, India</div>
+                            </div>
+                        </div>
+
+                        <div class="contact-row">
+                            <div class="contact-icon"><i class="fas fa-phone"></i></div>
+                            <div>
+                                <div class="contact-label">Phone</div>
+                                <div class="contact-value"><a href="tel:+919876543210" style="color:var(--cream)">+91
+                                        98765 43210</a></div>
+                                <div class="contact-value"><a href="tel:+912025672345"
+                                        style="color:var(--cream-dark); font-size:0.82rem">020-2567-2345</a></div>
+                            </div>
+                        </div>
+
+                        <div class="contact-row">
+                            <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                            <div>
+                                <div class="contact-label">Email</div>
+                                <div class="contact-value"><a href="mailto:shauryawada@gmail.com"
+                                        style="color:var(--cream)">shauryawada@gmail.com</a></div>
+                            </div>
+                        </div>
+
+                        <div class="contact-row">
+                            <div class="contact-icon"><i class="fas fa-clock"></i></div>
+                            <div style="flex:1">
+                                <div class="contact-label">Working Hours</div>
+                                <div style="margin-top:6px">
+                                    <div class="hours-row"><span>Mon – Thu</span><span style="color:var(--gold)">10:00
+                                            AM – 10:30 PM</span></div>
+                                    <div class="hours-row"><span>Friday</span><span style="color:var(--gold)">10:00 AM –
+                                            11:30 PM</span></div>
+                                    <div class="hours-row"><span>Saturday</span><span style="color:var(--gold)">9:00 AM
+                                            – 11:30 PM</span></div>
+                                    <div class="hours-row"><span>Sunday</span><span style="color:var(--gold)">9:00 AM –
+                                            10:30 PM</span></div>
+                                    <div style="margin-top:8px">
+                                        <span class="open-now"><span class="dot"></span> Open Now — Kitchen
+                                            operational</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="contact-row" style="border:none">
+                            <div class="contact-icon" style="background: linear-gradient(135deg, #27AE60, #1E8449)"><i
+                                    class="fas fa-parking"></i></div>
+                            <div>
+                                <div class="contact-label">Parking</div>
+                                <div class="contact-value">Free parking available — 20 two-wheelers + 10 four-wheelers
+                                </div>
+                            </div>
+                        </div>
+
+                        <button class="direction-btn"
+                            onclick="window.open('https://www.google.com/maps/dir/?api=1&destination=Pune,Maharashtra,India', '_blank')">
+                            <i class="fas fa-directions"></i> Get Directions on Google Maps
+                        </button>
+
+                        <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.7rem; margin-top:0.8rem">
+                            <a href="tel:+919876543210" class="btn btn-outline w-100" style="justify-content:center">
+                                <i class="fas fa-phone"></i> Call Us
+                            </a>
+                            <a href="booking.html" class="btn btn-saffron w-100" style="justify-content:center">
+                                <i class="fas fa-calendar-plus"></i> Book Table
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+        Auth.requireAuth();
+    </script>
+</body>
+
+</html>

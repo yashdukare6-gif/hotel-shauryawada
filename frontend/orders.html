@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orders | Hotel Shauryawada</title>
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        .orders-layout {
+            display: grid;
+            grid-template-columns: 420px 1fr;
+            gap: 1.5rem;
+        }
+
+        @media(max-width:1000px) {
+            .orders-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(241, 196, 15, 0.1);
+        }
+
+        .cart-item-name {
+            flex: 1;
+            font-size: 0.88rem;
+            color: var(--cream);
+        }
+
+        .cart-qty {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .qty-btn {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            border: 1px solid rgba(241, 196, 15, 0.3);
+            background: transparent;
+            color: var(--cream);
+            cursor: pointer;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .qty-btn:hover {
+            background: var(--maroon);
+            border-color: var(--maroon);
+        }
+
+        .cart-price {
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--gold);
+            min-width: 60px;
+            text-align: right;
+        }
+
+        .menu-select-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 0.7rem;
+        }
+
+        .menu-select-card {
+            background: var(--charcoal-mid);
+            border: 1px solid rgba(241, 196, 15, 0.15);
+            border-radius: var(--radius-sm);
+            padding: 0.7rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: center;
+        }
+
+        .menu-select-card:hover {
+            border-color: var(--saffron);
+            transform: translateY(-2px);
+        }
+
+        .menu-select-card .m-name {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--cream);
+        }
+
+        .menu-select-card .m-price {
+            font-size: 0.82rem;
+            color: var(--gold);
+            font-weight: 700;
+        }
+
+        .cart-total-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            font-size: 0.88rem;
+            color: var(--cream-dark);
+        }
+
+        .cart-total-row.grand {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--gold);
+            border-top: 1px solid rgba(241, 196, 15, 0.3);
+            padding-top: 12px;
+            margin-top: 4px;
+        }
+
+        .order-list-item {
+            border: 1px solid rgba(241, 196, 15, 0.15);
+            border-radius: var(--radius-sm);
+            margin-bottom: 0.8rem;
+            overflow: hidden;
+        }
+
+        .order-list-header {
+            background: var(--charcoal-soft);
+            padding: 10px 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .order-list-body {
+            padding: 10px 14px;
+        }
+
+        .order-status-row {
+            display: flex;
+            gap: 0.4rem;
+            flex-wrap: wrap;
+            margin-top: 8px;
+        }
+
+        .status-btn {
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: 1px solid;
+            transition: all 0.2s;
+        }
+
+        .status-btn.ordered {
+            border-color: var(--gold);
+            color: var(--gold);
+            background: rgba(241, 196, 15, 0.1);
+        }
+
+        .status-btn.preparing {
+            border-color: #E67E22;
+            color: #E67E22;
+            background: rgba(230, 126, 34, 0.1);
+        }
+
+        .status-btn.served {
+            border-color: #27AE60;
+            color: #2ECC71;
+            background: rgba(39, 174, 96, 0.1);
+        }
+
+        .status-btn.billed {
+            border-color: #9B59B6;
+            color: #AF7AC5;
+            background: rgba(155, 89, 182, 0.1);
+        }
+
+        .status-btn:hover {
+            opacity: 0.8;
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 2rem 1rem;
+            color: rgba(255, 245, 230, 0.4);
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="navbar-brand">
+            <div class="navbar-logo">🏨</div>
+            <div>
+                <h1>Hotel Shauryawada</h1><span>MANAGEMENT SYSTEM</span>
+            </div>
+        </div>
+        <ul class="navbar-nav">
+            <li><a href="admin/dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+            <li><a href="seating.html"><i class="fas fa-chair"></i> Seating</a></li>
+            <li><a href="booking.html"><i class="fas fa-calendar-check"></i> Bookings</a></li>
+            <li><a href="menu.html"><i class="fas fa-utensils"></i> Menu</a></li>
+            <li><a href="orders.html" class="active"><i class="fas fa-receipt"></i> Orders</a></li>
+            <li><a href="parking.html"><i class="fas fa-car"></i> Parking</a></li>
+            <li><a href="billing.html"><i class="fas fa-file-invoice-dollar"></i> Billing</a></li>
+        </ul>
+        <div class="navbar-user">
+            <div class="user-badge"></div>
+            <button class="btn-logout" id="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+        </div>
+    </nav>
+
+    <div class="page-wrapper">
+        <div class="page-header">
+            <div class="page-title">
+                <div class="page-title-icon">🍽️</div>
+                <div>
+                    <h2>Order Management</h2>
+                    <p>Table-wise ordering with KOT printing</p>
+                </div>
+            </div>
+            <button class="btn btn-outline btn-sm" onclick="loadOrders()"><i class="fas fa-sync-alt"></i> Refresh
+                Orders</button>
+        </div>
+
+        <div class="section-content">
+            <div class="orders-layout">
+                <!-- New Order Panel -->
+                <div>
+                    <div class="card mb-2">
+                        <h3 style="margin-bottom:1rem"><i class="fas fa-plus-circle" style="color:var(--saffron)"></i>
+                            New Order</h3>
+                        <div class="form-group">
+                            <label class="form-label"><i class="fas fa-chair"></i> Select Table</label>
+                            <select id="order-table" class="form-control" onchange="loadMenuForOrder()">
+                                <option value="">-- Select Table --</option>
+                            </select>
+                        </div>
+                        <!-- Category filter for menu -->
+                        <div id="order-cat-filter" class="hidden" style="margin-bottom:0.8rem">
+                            <div style="display:flex; gap:0.4rem; flex-wrap:wrap; margin-bottom:0.8rem">
+                                <button class="cat-tab"
+                                    style="padding:4px 12px; border-radius:16px; font-size:0.75rem; border:1px solid rgba(241,196,15,0.3); color:var(--cream-dark); background:transparent; cursor:pointer"
+                                    onclick="filterOrderCat(event,'')">All</button>
+                                <button class="cat-tab"
+                                    style="padding:4px 12px; border-radius:16px; font-size:0.75rem; border:1px solid rgba(241,196,15,0.3); color:var(--cream-dark); background:transparent; cursor:pointer"
+                                    onclick="filterOrderCat(event,'Starters')">🔥 Starters</button>
+                                <button class="cat-tab"
+                                    style="padding:4px 12px; border-radius:16px; font-size:0.75rem; border:1px solid rgba(241,196,15,0.3); color:var(--cream-dark); background:transparent; cursor:pointer"
+                                    onclick="filterOrderCat(event,'Main Course')">🍛 Main</button>
+                                <button class="cat-tab"
+                                    style="padding:4px 12px; border-radius:16px; font-size:0.75rem; border:1px solid rgba(241,196,15,0.3); color:var(--cream-dark); background:transparent; cursor:pointer"
+                                    onclick="filterOrderCat(event,'Biryani')">🍚 Biryani</button>
+                                <button class="cat-tab"
+                                    style="padding:4px 12px; border-radius:16px; font-size:0.75rem; border:1px solid rgba(241,196,15,0.3); color:var(--cream-dark); background:transparent; cursor:pointer"
+                                    onclick="filterOrderCat(event,'Tandoor')">🔴 Tandoor</button>
+                                <button class="cat-tab"
+                                    style="padding:4px 12px; border-radius:16px; font-size:0.75rem; border:1px solid rgba(241,196,15,0.3); color:var(--cream-dark); background:transparent; cursor:pointer"
+                                    onclick="filterOrderCat(event,'Drinks')">🥤 Drinks</button>
+                            </div>
+                            <div class="menu-select-grid" id="order-menu-items"
+                                style="max-height:220px; overflow-y:auto"></div>
+                        </div>
+                    </div>
+
+                    <!-- Cart -->
+                    <div class="card">
+                        <h3 style="margin-bottom:0.5rem"><i class="fas fa-shopping-cart" style="color:var(--gold)"></i>
+                            Cart <span id="cart-count" style="font-size:0.8rem; color:rgba(255,245,230,0.6)">(0
+                                items)</span></h3>
+                        <div id="cart-items">
+                            <div class="empty-cart"><i class="fas fa-cart-plus"
+                                    style="font-size:2rem; display:block; margin-bottom:0.5rem"></i>No items in cart.
+                                Select a table and add items.</div>
+                        </div>
+                        <div id="cart-totals" class="hidden" style="margin-top:0.8rem">
+                            <div class="cart-total-row"><span>Subtotal</span><span id="cart-subtotal">₹0.00</span></div>
+                            <div class="cart-total-row"><span>GST (5%)</span><span id="cart-gst">₹0.00</span></div>
+                            <div class="cart-total-row grand"><span>TOTAL</span><span id="cart-total">₹0.00</span></div>
+                            <div style="display:flex; gap:0.7rem; margin-top:1rem">
+                                <button class="btn btn-primary w-100" onclick="placeOrder()"><i
+                                        class="fas fa-paper-plane"></i> Place Order</button>
+                                <button class="btn btn-outline btn-sm" onclick="printKOT()" title="Print KOT"><i
+                                        class="fas fa-print"></i> KOT</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Orders List -->
+                <div>
+                    <div class="card mb-2" style="padding:1rem 1.5rem">
+                        <div
+                            style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem">
+                            <h3 style="margin:0"><i class="fas fa-list" style="color:var(--saffron)"></i> Active Orders
+                            </h3>
+                            <div style="display:flex; gap:0.5rem">
+                                <select id="orders-filter-status" class="form-control" style="width:150px"
+                                    onchange="loadOrders()">
+                                    <option value="">All Statuses</option>
+                                    <option value="Ordered">Ordered</option>
+                                    <option value="Preparing">Preparing</option>
+                                    <option value="Served">Served</option>
+                                    <option value="Billed">Billed</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="orders-list">
+                        <div class="spinner"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- KOT Print Div (hidden) -->
+    <div id="kot-print" style="display:none"></div>
+
+    <script src="js/main.js"></script>
+    <script>
+        Auth.requireAuth();
+        let cart = [];
+        let allMenuItems = [];
+        let activeOrderCat = '';
+
+        async function loadTables() {
+            const tables = await api.get('/tables');
+            const sel = document.getElementById('order-table');
+            const params = new URLSearchParams(window.location.search);
+            sel.innerHTML = '<option value="">-- Select Table --</option>' +
+                tables.map(t => `<option value="${t.id}" ${params.get('table') === t.id ? 'selected' : ''}>${t.id} — ${t.zone} (${t.status})</option>`).join('');
+            if (params.get('table')) loadMenuForOrder();
+        }
+
+        async function loadMenuForOrder() {
+            if (!document.getElementById('order-table').value) return;
+            allMenuItems = await api.get('/menu');
+            document.getElementById('order-cat-filter').classList.remove('hidden');
+            renderOrderMenu(allMenuItems.filter(i => i.is_available));
+        }
+
+        function filterOrderCat(e, cat) {
+            activeOrderCat = cat;
+            renderOrderMenu(allMenuItems.filter(i => i.is_available && (!cat || i.category === cat)));
+        }
+
+        function renderOrderMenu(items) {
+            document.getElementById('order-menu-items').innerHTML = items.map(i => `
+        <div class="menu-select-card" onclick="addToCart(${i.id}, '${i.name.replace(/'/g, "\\'")}', ${i.price})">
+          <div class="m-name">${i.name}</div>
+          <div class="m-price">₹${i.price}</div>
+        </div>`).join('');
+        }
+
+        function addToCart(id, name, price) {
+            const existing = cart.find(c => c.item_id === id);
+            if (existing) { existing.quantity++; }
+            else { cart.push({ item_id: id, name, price, quantity: 1 }); }
+            renderCart();
+            Toast.info(`${name} added`);
+        }
+
+        function updateQty(id, delta) {
+            const idx = cart.findIndex(c => c.item_id === id);
+            if (idx === -1) return;
+            cart[idx].quantity += delta;
+            if (cart[idx].quantity <= 0) cart.splice(idx, 1);
+            renderCart();
+        }
+
+        function renderCart() {
+            document.getElementById('cart-count').textContent = `(${cart.reduce((s, c) => s + c.quantity, 0)} items)`;
+            const el = document.getElementById('cart-items');
+            if (!cart.length) {
+                el.innerHTML = '<div class="empty-cart"><i class="fas fa-cart-plus" style="font-size:2rem; display:block; margin-bottom:0.5rem"></i>Cart is empty</div>';
+                document.getElementById('cart-totals').classList.add('hidden');
+                return;
+            }
+            el.innerHTML = cart.map(c => `
+        <div class="cart-item">
+          <div class="cart-item-name">${c.name}</div>
+          <div class="cart-qty">
+            <button class="qty-btn" onclick="updateQty(${c.item_id}, -1)">−</button>
+            <span>${c.quantity}</span>
+            <button class="qty-btn" onclick="updateQty(${c.item_id}, 1)">+</button>
+          </div>
+          <div class="cart-price">₹${(c.price * c.quantity).toFixed(2)}</div>
+        </div>`).join('');
+            const subtotal = cart.reduce((s, c) => s + (c.price * c.quantity), 0);
+            const gst = subtotal * 0.05;
+            document.getElementById('cart-subtotal').textContent = `₹${subtotal.toFixed(2)}`;
+            document.getElementById('cart-gst').textContent = `₹${gst.toFixed(2)}`;
+            document.getElementById('cart-total').textContent = `₹${(subtotal + gst).toFixed(2)}`;
+            document.getElementById('cart-totals').classList.remove('hidden');
+        }
+
+        async function placeOrder() {
+            const tableId = document.getElementById('order-table').value;
+            if (!tableId) return Toast.warning('Please select a table');
+            if (!cart.length) return Toast.warning('Cart is empty');
+            try {
+                await api.post('/orders', {
+                    table_id: tableId,
+                    items: cart.map(c => ({ item_id: c.item_id, quantity: c.quantity, price: c.price }))
+                });
+                Toast.success(`Order placed for ${tableId}!`);
+                cart = [];
+                renderCart();
+                loadOrders();
+            } catch (err) { Toast.error(err.message); }
+        }
+
+        function printKOT() {
+            const tableId = document.getElementById('order-table').value;
+            if (!cart.length) return Toast.warning('Cart is empty');
+            const el = document.getElementById('kot-print');
+            const kotHtml = `
+        <html><head><title>KOT</title>
+        <style>body{font-family:monospace;width:300px;margin:0;padding:10px;font-size:12px;}
+        .d{border-bottom:1px dashed #000;margin:6px 0;}h2{text-align:center;font-size:14px;margin:0}p{margin:2px 0;}</style>
+        </head><body>
+        <h2>Hotel Shauryawada</h2>
+        <h2>KITCHEN ORDER TICKET</h2>
+        <div class="d"></div>
+        <p>Table: <strong>${tableId}</strong></p>
+        <p>Time: ${new Date().toLocaleTimeString('en-IN')}</p>
+        <p>Date: ${new Date().toLocaleDateString('en-IN')}</p>
+        <div class="d"></div>
+        ${cart.map(c => `<p>${c.name} x${c.quantity}</p>`).join('')}
+        <div class="d"></div>
+        <p>Total Items: ${cart.reduce((s, c) => s + c.quantity, 0)}</p>
+        </body></html>`;
+            const w = window.open('', '_blank', 'width=320,height=500');
+            w.document.write(kotHtml);
+            w.document.close();
+            w.print();
+        }
+
+        async function updateOrderStatus(id, status) {
+            try {
+                await api.patch(`/orders/${id}`, { status });
+                Toast.success(`Order #${id} → ${status}`);
+                loadOrders();
+            } catch (err) { Toast.error(err.message); }
+        }
+
+        async function loadOrders() {
+            const status = document.getElementById('orders-filter-status').value;
+            try {
+                const orders = await api.get(`/orders${status ? '?status=' + status : ''}`);
+                const el = document.getElementById('orders-list');
+                if (!orders.length) {
+                    el.innerHTML = '<div class="card" style="text-align:center; padding:2rem"><i class="fas fa-receipt" style="font-size:2.5rem; color:rgba(241,196,15,0.3); display:block; margin-bottom:1rem"></i><p style="color:rgba(255,245,230,0.5)">No orders found</p></div>';
+                    return;
+                }
+                el.innerHTML = orders.map(o => {
+                    const statusColors = { Ordered: 'gold', Preparing: 'saffron', Served: 'available', Billed: 'cancelled' };
+                    return `
+            <div class="order-list-item">
+              <div class="order-list-header">
+                <div><strong style="color:var(--cream)">Order #${o.id}</strong> — <span style="color:var(--saffron)">${o.table_id}</span> (${o.zone || ''})</div>
+                <div style="display:flex; align-items:center; gap:8px">
+                  <span class="badge badge-${o.status?.toLowerCase()}">${o.status}</span>
+                  <span style="font-size:0.72rem; color:rgba(255,245,230,0.5)">${DateUtils.formatDateTime(o.created_at)}</span>
+                </div>
+              </div>
+              <div class="order-list-body">
+                <div class="order-status-row">
+                  ${['Ordered', 'Preparing', 'Served', 'Billed'].map(s =>
+                        `<button class="status-btn ${s.toLowerCase()}" onclick="updateOrderStatus(${o.id},'${s}')">${s}</button>`
+                    ).join('')}
+                  <button class="btn btn-gold btn-sm" onclick="window.location.href='billing.html?order=${o.id}'" style="padding:4px 10px; font-size:0.72rem">
+                    <i class="fas fa-file-invoice"></i> Bill
+                  </button>
+                </div>
+              </div>
+            </div>`;
+                }).join('');
+            } catch (err) { Toast.error('Failed to load orders: ' + err.message); }
+        }
+
+        loadTables();
+        loadOrders();
+    </script>
+</body>
+
+</html>

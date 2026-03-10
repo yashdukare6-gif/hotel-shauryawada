@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parking | Hotel Shauryawada</title>
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        .parking-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        @media(max-width:900px) {
+            .parking-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .slot-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: 0.8rem;
+        }
+
+        .slot-card {
+            border-radius: var(--radius-sm);
+            padding: 0.9rem 0.5rem;
+            text-align: center;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all 0.25s ease;
+        }
+
+        .slot-card.free {
+            background: rgba(39, 174, 96, 0.12);
+            border-color: #27AE60;
+        }
+
+        .slot-card.occupied {
+            background: rgba(192, 57, 43, 0.12);
+            border-color: var(--maroon);
+        }
+
+        .slot-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        .slot-icon {
+            font-size: 1.6rem;
+            margin-bottom: 4px;
+        }
+
+        .slot-id {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--cream);
+        }
+
+        .slot-vehicle {
+            font-size: 0.68rem;
+            color: rgba(255, 245, 230, 0.65);
+            margin-top: 2px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .parking-stats-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        @media(max-width:700px) {
+            .parking-stats-row {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .ps-card {
+            background: var(--charcoal-mid);
+            border: 1px solid rgba(241, 196, 15, 0.2);
+            border-radius: var(--radius-sm);
+            padding: 1rem;
+            text-align: center;
+        }
+
+        .ps-value {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--gold);
+            line-height: 1;
+        }
+
+        .ps-label {
+            font-size: 0.75rem;
+            color: rgba(255, 245, 230, 0.6);
+            margin-top: 4px;
+        }
+
+        .log-item {
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(241, 196, 15, 0.08);
+            font-size: 0.82rem;
+        }
+
+        .log-item .log-time {
+            color: rgba(255, 245, 230, 0.5);
+            font-size: 0.75rem;
+            float: right;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="navbar-brand">
+            <div class="navbar-logo">🏨</div>
+            <div>
+                <h1>Hotel Shauryawada</h1><span>MANAGEMENT SYSTEM</span>
+            </div>
+        </div>
+        <ul class="navbar-nav">
+            <li><a href="admin/dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+            <li><a href="seating.html"><i class="fas fa-chair"></i> Seating</a></li>
+            <li><a href="booking.html"><i class="fas fa-calendar-check"></i> Bookings</a></li>
+            <li><a href="menu.html"><i class="fas fa-utensils"></i> Menu</a></li>
+            <li><a href="orders.html"><i class="fas fa-receipt"></i> Orders</a></li>
+            <li><a href="parking.html" class="active"><i class="fas fa-car"></i> Parking</a></li>
+            <li><a href="billing.html"><i class="fas fa-file-invoice-dollar"></i> Billing</a></li>
+        </ul>
+        <div class="navbar-user">
+            <div class="user-badge"></div>
+            <button class="btn-logout" id="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+        </div>
+    </nav>
+
+    <div class="page-wrapper">
+        <div class="page-header">
+            <div class="page-title">
+                <div class="page-title-icon">🚗</div>
+                <div>
+                    <h2>Parking Management</h2>
+                    <p>20 Two-Wheeler + 10 Four-Wheeler slots</p>
+                </div>
+            </div>
+            <button class="btn btn-outline btn-sm" onclick="loadParking()"><i class="fas fa-sync-alt"></i>
+                Refresh</button>
+        </div>
+
+        <div class="section-content">
+            <!-- Stats Row -->
+            <div class="parking-stats-row">
+                <div class="ps-card">
+                    <div class="ps-value" id="ps-2w-free" style="color:#2ECC71">-</div>
+                    <div class="ps-label">🛵 2W Free</div>
+                </div>
+                <div class="ps-card">
+                    <div class="ps-value" id="ps-2w-occ" style="color:#E74C3C">-</div>
+                    <div class="ps-label">🛵 2W Occupied</div>
+                </div>
+                <div class="ps-card">
+                    <div class="ps-value" id="ps-4w-free" style="color:#2ECC71">-</div>
+                    <div class="ps-label">🚗 4W Free</div>
+                </div>
+                <div class="ps-card">
+                    <div class="ps-value" id="ps-4w-occ" style="color:#E74C3C">-</div>
+                    <div class="ps-label">🚗 4W Occupied</div>
+                </div>
+            </div>
+
+            <div class="parking-layout">
+                <!-- Slot Grids -->
+                <div>
+                    <!-- Two-Wheeler -->
+                    <div class="card mb-2">
+                        <h3 style="margin-bottom:1rem"><i class="fas fa-motorcycle" style="color:var(--saffron)"></i>
+                            Two-Wheeler Slots (2W-01 to 2W-20)</h3>
+                        <div class="slot-grid" id="tw-slots"></div>
+                    </div>
+                    <!-- Four-Wheeler -->
+                    <div class="card">
+                        <h3 style="margin-bottom:1rem"><i class="fas fa-car" style="color:#5DADE2"></i> Four-Wheeler
+                            Slots (4W-01 to 4W-10)</h3>
+                        <div class="slot-grid" id="fw-slots"></div>
+                    </div>
+                </div>
+
+                <!-- Actions Panel -->
+                <div>
+                    <div class="card mb-2">
+                        <h3 style="margin-bottom:1.2rem"><i class="fas fa-sign-in-alt" style="color:#27AE60"></i>
+                            Vehicle Entry</h3>
+                        <div class="form-group">
+                            <label class="form-label">Select Slot *</label>
+                            <select id="assign-slot" class="form-control">
+                                <option value="">Select a slot...</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Vehicle Number *</label>
+                            <input type="text" id="vehicle-no" class="form-control" placeholder="MH12 AB 1234"
+                                style="text-transform:uppercase">
+                        </div>
+                        <button class="btn btn-success w-100" onclick="assignVehicle()">
+                            <i class="fas fa-parking"></i> Assign Parking
+                        </button>
+                    </div>
+
+                    <div class="card">
+                        <h3 style="margin-bottom:1.2rem"><i class="fas fa-sign-out-alt" style="color:#E74C3C"></i>
+                            Vehicle Exit</h3>
+                        <div class="form-group">
+                            <label class="form-label">Select Occupied Slot</label>
+                            <select id="release-slot" class="form-control">
+                                <option value="">Select slot to release...</option>
+                            </select>
+                        </div>
+                        <button class="btn btn-danger w-100" onclick="releaseVehicle()">
+                            <i class="fas fa-car-side"></i> Release Parking Slot
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+        Auth.requireAuth();
+        let allSlots = [];
+
+        function renderSlots(slots) {
+            allSlots = slots;
+            const tw = slots.filter(s => s.type === 'Two-Wheeler');
+            const fw = slots.filter(s => s.type === 'Four-Wheeler');
+
+            // Stats
+            document.getElementById('ps-2w-free').textContent = tw.filter(s => s.status === 'Free').length;
+            document.getElementById('ps-2w-occ').textContent = tw.filter(s => s.status === 'Occupied').length;
+            document.getElementById('ps-4w-free').textContent = fw.filter(s => s.status === 'Free').length;
+            document.getElementById('ps-4w-occ').textContent = fw.filter(s => s.status === 'Occupied').length;
+
+            const renderGrid = (arr, el) => {
+                el.innerHTML = arr.map(s => `
+          <div class="slot-card ${s.status.toLowerCase()}" onclick="clickSlot('${s.id}')">
+            <div class="slot-icon">${s.type === 'Two-Wheeler' ? '🛵' : '🚗'}</div>
+            <div class="slot-id">${s.id}</div>
+            <div class="slot-vehicle">${s.status === 'Occupied' ? s.vehicle_number : '─ Free ─'}</div>
+            <span class="badge badge-${s.status.toLowerCase()}" style="font-size:0.65rem; margin-top:4px">${s.status}</span>
+          </div>`).join('');
+            };
+            renderGrid(tw, document.getElementById('tw-slots'));
+            renderGrid(fw, document.getElementById('fw-slots'));
+
+            // Update selects
+            const freeSlots = slots.filter(s => s.status === 'Free');
+            const occupiedSlots = slots.filter(s => s.status === 'Occupied');
+            document.getElementById('assign-slot').innerHTML = '<option value="">Select a free slot...</option>' +
+                freeSlots.map(s => `<option value="${s.id}">${s.id} (${s.type})</option>`).join('');
+            document.getElementById('release-slot').innerHTML = '<option value="">Select occupied slot...</option>' +
+                occupiedSlots.map(s => `<option value="${s.id}">${s.id} — ${s.vehicle_number}</option>`).join('');
+        }
+
+        function clickSlot(slotId) {
+            const slot = allSlots.find(s => s.id === slotId);
+            if (!slot) return;
+            if (slot.status === 'Free') {
+                document.getElementById('assign-slot').value = slotId;
+                document.getElementById('vehicle-no').focus();
+            } else {
+                document.getElementById('release-slot').value = slotId;
+            }
+        }
+
+        async function loadParking() {
+            try {
+                const slots = await api.get('/parking/slots');
+                renderSlots(slots);
+            } catch (err) { Toast.error('Failed to load parking: ' + err.message); }
+        }
+
+        async function assignVehicle() {
+            const slot_id = document.getElementById('assign-slot').value;
+            const vehicle_number = document.getElementById('vehicle-no').value.trim().toUpperCase();
+            if (!slot_id || !vehicle_number) return Toast.warning('Select slot and enter vehicle number');
+            try {
+                await api.post('/parking/assign', { slot_id, vehicle_number });
+                Toast.success(`${vehicle_number} parked in ${slot_id}`);
+                document.getElementById('vehicle-no').value = '';
+                loadParking();
+            } catch (err) { Toast.error(err.message); }
+        }
+
+        async function releaseVehicle() {
+            const slot_id = document.getElementById('release-slot').value;
+            if (!slot_id) return Toast.warning('Select a slot to release');
+            try {
+                const data = await api.post('/parking/release', { slot_id });
+                Toast.success(`Slot ${slot_id} released (${data.vehicle})`);
+                loadParking();
+            } catch (err) { Toast.error(err.message); }
+        }
+
+        loadParking();
+    </script>
+</body>
+
+</html>
