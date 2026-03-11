@@ -2,11 +2,8 @@
 // Hotel Shauryawada - Main JavaScript Utilities
 // ============================================================
 
-// Auto-detect API URL: local dev vs. production (Railway)
-const RAILWAY_URL = 'https://hotel-shauryawada.up.railway.app'; // ← UPDATE after Railway deploy
-const API_BASE = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
-    ? 'http://localhost:3000/api'
-    : `${RAILWAY_URL}/api`;
+// Auto-detect API URL based on current host
+const API_BASE = window.location.origin + '/api';
 
 // ============================================================
 // AUTH HELPERS
