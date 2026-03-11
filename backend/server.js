@@ -6,8 +6,13 @@ const path = require('path');
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-// Middleware
-app.use(cors());
+// CORS — allow all origins (supports Netlify + local frontend)
+app.use(cors({
+  origin: '*',
+  methods: ['GET', 'POST', 'PATCH', 'PUT', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization']
+}));
+
 app.use(express.json());
 app.use(express.static(path.join(__dirname, '../frontend')));
 
@@ -31,6 +36,22 @@ app.get('*', (req, res) => {
   if (!req.path.startsWith('/api')) {
     res.sendFile(path.join(__dirname, '../frontend/admin/login.html'));
   }
+});
+
+// Global error handlers — prevent server crash on unhandled errors
+process.on('uncaughtException', (err) => {
+  console.error('Uncaught Exception:', err.message);
+});
+process.on('unhandledRejection', (reason) => {
+  console.error('Unhandled Rejection:', reason);
+});
+
+// Test DB connection on startup
+const db = require('./config/db');
+db.query('SELECT 1').then(() => {
+  console.log(`✅ MySQL connected to ${process.env.DB_NAME}`);
+}).catch(err => {
+  console.error('❌ MySQL connection failed:', err.message);
 });
 
 app.listen(PORT, () => {
