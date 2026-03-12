@@ -415,9 +415,9 @@
             try {
                 Toast.info('Generating PDF invoice...');
                 const token = Auth.getToken();
-                const res = await fetch(`http://localhost:3000/api/billing/generate`, {
+                const res = await fetch(`${API_BASE}/billing/generate`, {
                     method: 'POST',
-                    headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+                    headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${Auth.getToken()}` },
                     body: JSON.stringify({ order_id: selectedOrderId, payment_mode: selectedPayMode })
                 });
                 if (!res.ok) { const e = await res.json(); throw new Error(e.error); }

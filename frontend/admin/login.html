@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,8 +9,17 @@
   <link rel="stylesheet" href="../css/global.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <style>
-    body { display: flex; align-items: center; justify-content: center; min-height: 100vh; }
-    body::before { opacity: 0.5; }
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    body::before {
+      opacity: 0.5;
+    }
+
     .login-page {
       width: 100%;
       max-width: 460px;
@@ -17,10 +27,12 @@
       position: relative;
       z-index: 1;
     }
+
     .login-brand {
       text-align: center;
       margin-bottom: 2.5rem;
     }
+
     .hotel-emblem {
       width: 90px;
       height: 90px;
@@ -35,36 +47,95 @@
       box-shadow: 0 0 40px rgba(192, 57, 43, 0.5), 0 0 80px rgba(192, 57, 43, 0.2);
       animation: pulse 3s ease-in-out infinite;
     }
+
     @keyframes pulse {
-      0%, 100% { box-shadow: 0 0 40px rgba(192,57,43,0.5), 0 0 80px rgba(192,57,43,0.2); }
-      50% { box-shadow: 0 0 60px rgba(230,126,34,0.6), 0 0 100px rgba(230,126,34,0.3); }
+
+      0%,
+      100% {
+        box-shadow: 0 0 40px rgba(192, 57, 43, 0.5), 0 0 80px rgba(192, 57, 43, 0.2);
+      }
+
+      50% {
+        box-shadow: 0 0 60px rgba(230, 126, 34, 0.6), 0 0 100px rgba(230, 126, 34, 0.3);
+      }
     }
-    .login-brand h1 { font-size: 2rem; margin-bottom: 0; letter-spacing: 1px; }
-    .login-brand .tagline { color: var(--saffron); font-size: 0.88rem; letter-spacing: 2px; text-transform: uppercase; margin-top: 4px; }
+
+    .login-brand h1 {
+      font-size: 2rem;
+      margin-bottom: 0;
+      letter-spacing: 1px;
+    }
+
+    .login-brand .tagline {
+      color: var(--saffron);
+      font-size: 0.88rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
     .login-card {
       background: linear-gradient(145deg, var(--charcoal-mid), var(--charcoal-soft));
-      border: 1px solid rgba(241,196,15,0.3);
+      border: 1px solid rgba(241, 196, 15, 0.3);
       border-radius: var(--radius);
       padding: 2.2rem;
-      box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
       position: relative;
       overflow: hidden;
     }
+
     .login-card::before {
       content: '';
       position: absolute;
-      top: 0; left: 0; right: 0;
+      top: 0;
+      left: 0;
+      right: 0;
       height: 4px;
       background: linear-gradient(90deg, var(--maroon), var(--gold), var(--saffron), var(--gold), var(--maroon));
       background-size: 200% 100%;
       animation: shimmer 3s linear infinite;
     }
-    @keyframes shimmer { from { background-position: 0 0; } to { background-position: 200% 0; } }
-    .login-title { text-align: center; margin-bottom: 1.8rem; }
-    .login-title h3 { color: var(--cream); font-family: var(--font-body); font-size: 1.1rem; font-weight: 600; margin-top: 4px; }
-    .input-icon-wrap { position: relative; }
-    .input-icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--gold); font-size: 0.9rem; }
-    .input-icon-wrap .form-control { padding-left: 38px; }
+
+    @keyframes shimmer {
+      from {
+        background-position: 0 0;
+      }
+
+      to {
+        background-position: 200% 0;
+      }
+    }
+
+    .login-title {
+      text-align: center;
+      margin-bottom: 1.8rem;
+    }
+
+    .login-title h3 {
+      color: var(--cream);
+      font-family: var(--font-body);
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-top: 4px;
+    }
+
+    .input-icon-wrap {
+      position: relative;
+    }
+
+    .input-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--gold);
+      font-size: 0.9rem;
+    }
+
+    .input-icon-wrap .form-control {
+      padding-left: 38px;
+    }
+
     .btn-login {
       width: 100%;
       padding: 12px;
@@ -83,20 +154,41 @@
       gap: 10px;
       letter-spacing: 0.5px;
     }
-    .btn-login:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(192,57,43,0.5); }
+
+    .btn-login:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(192, 57, 43, 0.5);
+    }
+
     .demo-creds {
       margin-top: 1.5rem;
       padding: 1rem;
-      background: rgba(241,196,15,0.08);
-      border: 1px solid rgba(241,196,15,0.2);
+      background: rgba(241, 196, 15, 0.08);
+      border: 1px solid rgba(241, 196, 15, 0.2);
       border-radius: var(--radius-sm);
       font-size: 0.8rem;
     }
-    .demo-creds h4 { color: var(--gold); font-size: 0.8rem; margin-bottom: 0.5rem; font-family: var(--font-body); }
-    .demo-creds p { margin: 2px 0; font-size: 0.77rem; color: var(--cream-dark); }
-    .demo-creds a { color: var(--saffron); cursor: pointer; }
+
+    .demo-creds h4 {
+      color: var(--gold);
+      font-size: 0.8rem;
+      margin-bottom: 0.5rem;
+      font-family: var(--font-body);
+    }
+
+    .demo-creds p {
+      margin: 2px 0;
+      font-size: 0.77rem;
+      color: var(--cream-dark);
+    }
+
+    .demo-creds a {
+      color: var(--saffron);
+      cursor: pointer;
+    }
+
     .error-msg {
-      background: rgba(192,57,43,0.15);
+      background: rgba(192, 57, 43, 0.15);
       border: 1px solid var(--maroon);
       border-radius: var(--radius-sm);
       padding: 10px 14px;
@@ -107,7 +199,11 @@
       align-items: center;
       gap: 8px;
     }
-    .error-msg.show { display: flex; }
+
+    .error-msg.show {
+      display: flex;
+    }
+
     .decorative-border {
       text-align: center;
       color: var(--gold);
@@ -118,6 +214,7 @@
     }
   </style>
 </head>
+
 <body>
   <div class="login-page">
     <div class="login-brand">
@@ -151,7 +248,8 @@
           <div class="input-icon-wrap">
             <i class="fas fa-lock input-icon"></i>
             <input type="password" id="password" class="form-control" placeholder="••••••••" required>
-            <i class="fas fa-eye" id="toggle-pwd" style="position:absolute; right:14px; top:50%; transform:translateY(-50%); color: var(--cream-dark); cursor:pointer; font-size:0.85rem;"></i>
+            <i class="fas fa-eye" id="toggle-pwd"
+              style="position:absolute; right:14px; top:50%; transform:translateY(-50%); color: var(--cream-dark); cursor:pointer; font-size:0.85rem;"></i>
           </div>
         </div>
         <button type="submit" class="btn-login">
@@ -179,7 +277,7 @@
       document.getElementById('password').value = 'Admin@1234';
     }
 
-    document.getElementById('toggle-pwd').addEventListener('click', function() {
+    document.getElementById('toggle-pwd').addEventListener('click', function () {
       const pwd = document.getElementById('password');
       pwd.type = pwd.type === 'password' ? 'text' : 'password';
       this.className = pwd.type === 'password' ? 'fas fa-eye' : 'fas fa-eye-slash';
@@ -196,7 +294,7 @@
       errEl.classList.remove('show');
 
       try {
-        const res = await fetch('http://localhost:3000/api/auth/login', {
+        const res = await fetch(`${API_BASE}/auth/login`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
@@ -217,4 +315,5 @@
     });
   </script>
 </body>
+
 </html>
