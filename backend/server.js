@@ -54,9 +54,9 @@ db.query('SELECT 1').then(() => {
   console.error('❌ MySQL connection failed:', err.message);
 });
 
-app.listen(PORT, () => {
-  console.log(`\n🏨 Hotel Shauryawada Server running on http://localhost:${PORT}`);
-  console.log(`📊 Dashboard: http://localhost:${PORT}/admin/dashboard.html`);
+app.listen(PORT, '0.0.0.0', () => {
+  console.log(`\n🏨 Hotel Shauryawada Server running on port ${PORT}`);
+  console.log(`📊 Dashboard: /admin/dashboard.html`);
 });
 
 module.exports = app;
