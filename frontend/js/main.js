@@ -2,8 +2,9 @@
 // Hotel Shauryawada - Main JavaScript Utilities
 // ============================================================
 
-// Auto-detect API URL based on current host
-const API_BASE = window.location.origin + '/api';
+// Auto-deteconst API_BASE = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' 
+  ? 'http://localhost:3000/api' 
+  : 'https://hotel-shauryawada-production.up.railway.app/api';
 
 // ============================================================
 // AUTH HELPERS
