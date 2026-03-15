@@ -2,8 +2,7 @@
 -- Hotel Shauryawada Management System - Full MySQL Schema
 -- =============================================================
 
-CREATE DATABASE IF NOT EXISTS shauryawada_db;
-USE shauryawada_db;
+-- Database name is managed by environment variables (e.g., Railway 'railway' database)
 
 -- =============================================================
 -- STAFF TABLE
