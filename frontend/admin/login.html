@@ -34,18 +34,25 @@
     }
 
     .hotel-emblem {
-      width: 90px;
-      height: 90px;
-      background: linear-gradient(135deg, var(--maroon), var(--saffron));
+      --logo-size: 120px;
+      width: var(--logo-size);
+      height: var(--logo-size);
+      background: var(--cream);
       border-radius: 50%;
       border: 3px solid var(--gold);
       display: flex;
       align-items: center;
       justify-content: center;
-      margin: 0 auto 1rem;
-      font-size: 2.5rem;
-      box-shadow: 0 0 40px rgba(192, 57, 43, 0.5), 0 0 80px rgba(192, 57, 43, 0.2);
+      margin: 0 auto 1.2rem;
+      box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
       animation: pulse 3s ease-in-out infinite;
+      overflow: hidden;
+    }
+
+    .hotel-emblem img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
     }
 
     @keyframes pulse {
@@ -212,13 +219,229 @@
       margin-bottom: 1.2rem;
       opacity: 0.6;
     }
+
+    /* ============================================================
+       MOBILE OPTIMIZATION FOR LOGIN PAGE
+       ============================================================ */
+    @media (max-width: 768px) {
+      .login-page {
+        padding: 1rem;
+        max-width: 100%;
+      }
+
+      .login-brand {
+        margin-bottom: 2rem;
+      }
+
+      .hotel-emblem {
+        --logo-size: 100px;
+      }
+
+      .login-brand h1 {
+        font-size: 1.5rem;
+      }
+
+      .login-brand .tagline {
+        font-size: 0.75rem;
+      }
+
+      .login-card {
+        padding: 1.5rem;
+        border-radius: 10px;
+      }
+
+      .login-title h2 {
+        font-size: 1.2rem;
+      }
+
+      .login-title h3 {
+        font-size: 0.95rem;
+      }
+
+      .form-group {
+        margin-bottom: 1rem;
+      }
+
+      .form-label {
+        font-size: 0.8rem;
+      }
+
+      .form-control {
+        padding: 10px 12px;
+        font-size: 16px; /* Prevents zoom on iOS */
+        height: 40px;
+      }
+
+      .input-icon {
+        font-size: 0.85rem;
+        left: 12px;
+      }
+
+      .input-icon-wrap .form-control {
+        padding-left: 36px;
+      }
+
+      .btn-login {
+        padding: 11px;
+        font-size: 0.95rem;
+        height: 44px;
+      }
+
+      .demo-creds {
+        margin-top: 1.2rem;
+        padding: 0.8rem;
+        font-size: 0.75rem;
+      }
+
+      .demo-creds h4 {
+        font-size: 0.75rem;
+        margin-bottom: 0.4rem;
+      }
+
+      .demo-creds p {
+        font-size: 0.7rem;
+        margin: 3px 0;
+      }
+
+      .decorative-border {
+        font-size: 0.9rem;
+        letter-spacing: 6px;
+        margin-bottom: 1rem;
+      }
+
+      .error-msg {
+        padding: 8px 12px;
+        font-size: 0.8rem;
+        margin-bottom: 0.8rem;
+      }
+
+      input {
+        font-size: 16px !important;
+      }
+    }
+
+    @media (max-width: 480px) {
+      body {
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+        min-height: 100vh;
+        padding-top: 1rem;
+      }
+
+      .login-page {
+        padding: 0.75rem;
+        width: 100%;
+      }
+
+      .login-brand {
+        margin-bottom: 1.5rem;
+      }
+
+      .hotel-emblem {
+        --logo-size: 80px;
+        margin-bottom: 0.8rem;
+      }
+
+      .login-brand h1 {
+        font-size: 1.3rem;
+      }
+
+      .login-brand .tagline {
+        font-size: 0.65rem;
+        margin-top: 2px;
+      }
+
+      .login-card {
+        padding: 1.2rem;
+        border-radius: 8px;
+      }
+
+      .login-title h2 {
+        font-size: 1.1rem;
+      }
+
+      .login-title h3 {
+        font-size: 0.85rem;
+        margin-top: 2px;
+      }
+
+      .form-group {
+        margin-bottom: 0.75rem;
+      }
+
+      .form-label {
+        font-size: 0.75rem;
+        margin-bottom: 4px;
+      }
+
+      .form-control {
+        padding: 9px 10px;
+        font-size: 16px;
+        height: 38px;
+      }
+
+      .input-icon {
+        font-size: 0.8rem;
+        left: 10px;
+      }
+
+      .input-icon-wrap .form-control {
+        padding-left: 33px;
+      }
+
+      #toggle-pwd {
+        font-size: 0.8rem !important;
+        right: 10px !important;
+      }
+
+      .btn-login {
+        padding: 10px;
+        font-size: 0.9rem;
+        height: 40px;
+      }
+
+      .demo-creds {
+        margin-top: 1rem;
+        padding: 0.6rem;
+        font-size: 0.7rem;
+      }
+
+      .demo-creds h4 {
+        font-size: 0.7rem;
+        margin-bottom: 0.3rem;
+      }
+
+      .demo-creds p {
+        font-size: 0.65rem;
+        margin: 2px 0;
+      }
+
+      .decorative-border {
+        font-size: 0.8rem;
+        letter-spacing: 4px;
+        margin-bottom: 0.8rem;
+      }
+
+      .error-msg {
+        padding: 6px 10px;
+        font-size: 0.75rem;
+        margin-bottom: 0.6rem;
+      }
+
+      body::before {
+        opacity: 0.3;
+      }
+    }
   </style>
 </head>
 
 <body>
   <div class="login-page">
     <div class="login-brand">
-      <div class="hotel-emblem">🏨</div>
+      <div class="hotel-emblem"><img
+          src="https://i.postimg.cc/K3z27Y2q/Gemini-Generated-Image-p8d3ljp8d3ljp8d3-removebg-preview.png" alt=""
+          width="100px" height="100px"></div>
       <h1>Hotel Shauryawada</h1>
       <p class="tagline">Famous Non-Veg Restaurant · Pune</p>
     </div>

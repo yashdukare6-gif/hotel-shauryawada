@@ -51,7 +51,7 @@ CREATE TABLE IF NOT EXISTS menu_items (
   name VARCHAR(150) NOT NULL,
   category ENUM('Starters','Main Course','Biryani','Tandoor','Drinks','Desserts') NOT NULL,
   price DECIMAL(10,2) NOT NULL,
-  image_url VARCHAR(255),
+  image_url TEXT,
   is_available BOOLEAN DEFAULT TRUE,
   is_popular BOOLEAN DEFAULT FALSE,
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP

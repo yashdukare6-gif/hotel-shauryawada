@@ -1,0 +1,9 @@
+{
+  "name": "hotel-shauryawada",
+  "version": "1.0.0",
+  "description": "Hotel Shauryawada Management System",
+  "scripts": {
+    "start": "npm start --prefix backend",
+    "dev": "npm run dev --prefix backend"
+  }
+}
